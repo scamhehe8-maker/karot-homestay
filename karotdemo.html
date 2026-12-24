@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Karot Homestay Đà Nẵng — 64 An Hải 15, Sơn Trà. Chủ đề Tarot Vũ trụ, Check-in tự động 24/7, bảng giá thường & Lễ/Tết 2026–2027, Hotline 0935.899.982." />
+  <title>KAROT Homestay Đà Nẵng — Không Gian Tarot Vũ Trụ 24/7</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display & Be Vietnam Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+          colors: {
+            karot: {
+              cosmos: '#0D0A1A',
+              midnight: '#16112B',
+              surface: '#1E1736',
+              border: '#3A2E5E',
+              moon: '#F5EFE6',
+              muted: '#B8ADD4',
+              gold: '#E6B86A',
+              goldHover: '#F2C97D',
+              mystic: '#9D6BFF',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0D0A1A;
+      color: #F5EFE6;
+      overflow-x: hidden;
+    }
+
+    /* Subtle cosmic starfield backdrop */
+    .starfield-bg {
+      background-image:
+        radial-gradient(1.5px 1.5px at 12% 18%, rgba(245, 239, 230, 0.7), transparent),
+        radial-gradient(1px 1px at 28% 72%, rgba(230, 184, 106, 0.65), transparent),
+        radial-gradient(1.5px 1.5px at 46% 32%, rgba(157, 107, 255, 0.6), transparent),
+        radial-gradient(1px 1px at 67% 14%, rgba(245, 239, 230, 0.55), transparent),
+        radial-gradient(1.5px 1.5px at 81% 58%, rgba(230, 184, 106, 0.6), transparent),
+        radial-gradient(1px 1px at 92% 28%, rgba(245, 239, 230, 0.5), transparent),
+        radial-gradient(1.2px 1.2px at 54% 86%, rgba(157, 107, 255, 0.45), transparent);
+      animation: twinkle 7s ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.55; }
+      100% { opacity: 0.95; }
+    }
+
+    .tarot-glow {
+      box-shadow: 0 0 0 1px rgba(230, 184, 106, 0.16), 0 12px 32px -12px rgba(157, 107, 255, 0.25);
+    }
+
+    /* Rotating astrolabe / Tarot halo accents */
+    .tarot-halo {
+      position: relative;
+      isolation: isolate;
+    }
+    .tarot-halo::before {
+      content: "";
+      position: absolute;
+      inset: -14px;
+      border-radius: 9999px;
+      border: 1px dashed rgba(230, 184, 106, 0.34);
+      pointer-events: none;
+      z-index: -1;
+      animation: astrolabeSpin 36s linear infinite;
+    }
+    .tarot-halo-slow::after {
+      content: "";
+      position: absolute;
+      inset: -28px;
+      border-radius: 9999px;
+      border: 1px solid rgba(157, 107, 255, 0.18);
+      pointer-events: none;
+      z-index: -1;
+      animation: astrolabeSpinReverse 58s linear infinite;
+    }
+    @keyframes astrolabeSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes astrolabeSpinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    /* Gentle shimmer on gold borders & accents */
+    .gold-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .gold-shimmer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        115deg,
+        transparent 25%,
+        rgba(242, 201, 125, 0.28) 50%,
+        transparent 75%
+      );
+      transform: translateX(-140%);
+      pointer-events: none;
+      animation: goldSweep 6.5s ease-in-out infinite;
+    }
+    @keyframes goldSweep {
+      0%, 68% { transform: translateX(-140%); opacity: 0; }
+      78% { opacity: 1; }
+      100% { transform: translateX(140%); opacity: 0; }
+    }
+
+    /* Hover Tarot glow for cards & filter tabs */
+    .tarot-card-hover {
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .tarot-card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow:
+        0 0 0 1px rgba(230, 184, 106, 0.45),
+        0 0 28px -4px rgba(230, 184, 106, 0.24),
+        0 18px 38px -12px rgba(157, 107, 255, 0.36);
+    }
+    .tier-btn {
+      position: relative;
+      overflow: hidden;
+    }
+    .tier-btn:hover {
+      box-shadow: 0 0 18px -2px rgba(230, 184, 106, 0.32), 0 0 12px -4px rgba(157, 107, 255, 0.35);
+    }
+
+    /* Arcane frame aura for modals */
+    .arcane-modal-aura {
+      box-shadow:
+        0 0 0 1px rgba(230, 184, 106, 0.52),
+        0 0 42px -6px rgba(157, 107, 255, 0.38),
+        0 0 76px -18px rgba(230, 184, 106, 0.28),
+        0 25px 60px -15px rgba(0, 0, 0, 0.85);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .starfield-bg,
+      .tarot-halo::before,
+      .tarot-halo-slow::after,
+      .gold-shimmer::after,
+      .fade-in {
+        animation: none !important;
+      }
+      .tarot-card-hover,
+      .tarot-card-hover:hover,
+      .tier-btn:hover {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.3s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-karot-gold selection:text-karot-cosmos relative">
+  <!-- Subtle Starfield Overlay & Dust Canvas -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 starfield-bg"></div>
+  <canvas id="tarotDustCanvas" aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 opacity-75"></canvas>
+
+  <!-- ===================== STICKY HEADER ===================== -->
+  <header class="sticky top-0 z-40 bg-karot-cosmos/90 backdrop-blur-md border-b border-karot-border">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <a href="#" class="flex items-center gap-2.5 group">
+          <!-- Circular Tarot Sun / Moon / Star Emblem -->
+          <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-karot-moon text-karot-cosmos border-2 border-karot-gold flex items-center justify-center shadow-md shrink-0" aria-hidden="true">
+            <svg class="w-9 h-9" viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="29" stroke="#C86D2D" stroke-width="1.5" stroke-dasharray="2.5 2" />
+              <circle cx="32" cy="18" r="6.5" fill="#D97A2B" />
+              <path d="M32 6v4M32 26v4M20 18h4M40 18h4M23.5 9.5l3 3M37.5 23.5l3 3M40.5 9.5l-3 3M26.5 23.5l-3 3" stroke="#D97A2B" stroke-width="1.6" stroke-linecap="round" />
+              <path d="M24 41a9 9 0 0 0 16 5.5A7.5 7.5 0 0 1 24 41Z" fill="#2A3B63" />
+              <path d="M40 36l1.1 2.6L44 39.7l-2.9 1.1L40 43.4l-1.1-2.6L36 39.7l2.9-1.1L40 36Z" fill="#2A3B63" />
+            </svg>
+          </span>
+          <span class="flex items-baseline gap-2.5">
+            <span class="font-sans text-2xl sm:text-3xl font-extrabold tracking-tight text-karot-moon group-hover:text-karot-gold transition">KAROT</span>
+            <span class="font-serif italic text-lg sm:text-xl font-medium text-karot-gold ml-1">homestay</span>
+          </span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-karot-muted">
+          <a href="#danh-sach-phong" class="hover:text-karot-gold transition">Phòng &amp; Bảng giá</a>
+          <a href="#tien-ich" class="hover:text-karot-gold transition">Tiện ích</a>
+          <a href="#lien-he" class="hover:text-karot-gold transition">Liên hệ</a>
+        </nav>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a href="#danh-sach-phong" class="bg-karot-gold hover:bg-karot-goldHover text-karot-cosmos text-[11px] sm:text-xs font-bold px-3 sm:px-4 py-1.5 sm:py-2 rounded-full shadow-sm transition active:scale-95 whitespace-nowrap shrink-0 gold-shimmer">
+            Xem phòng ngay
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== HERO SECTION ===================== -->
+  <section class="relative min-h-[72vh] flex items-center justify-center overflow-hidden z-10">
+    <!-- Deep indigo-obsidian cosmic Tarot radial gradients -->
+    <div
+      aria-hidden="true"
+      class="absolute inset-0"
+      style="background: radial-gradient(circle at 50% 42%, rgba(157, 107, 255, 0.24) 0%, rgba(36, 25, 68, 0.72) 38%, rgba(13, 10, 26, 0.96) 76%, #0D0A1A 100%), radial-gradient(ellipse at 18% 22%, rgba(230, 184, 106, 0.12) 0%, transparent 52%), radial-gradient(ellipse at 82% 76%, rgba(124, 58, 237, 0.16) 0%, transparent 55%);"
+    ></div>
+
+    <!-- Subtle SVG celestial/Tarot astrolabe rings, moon phases, four-point stars & constellation lines -->
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 1200 760"
+      preserveAspectRatio="xMidYMid slice"
+      class="pointer-events-none absolute inset-0 w-full h-full opacity-55"
+      fill="none"
+    >
+      <g stroke="#E6B86A" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="3 6">
+        <polyline points="110,190 245,125 365,215 475,140" />
+        <polyline points="725,145 865,95 995,185 1105,130" />
+        <polyline points="150,565 290,635 435,555" />
+        <polyline points="765,585 925,650 1085,540" />
+      </g>
+
+      <g transform="translate(600, 380)">
+        <circle r="335" stroke="#E6B86A" stroke-opacity="0.14" stroke-width="1" />
+        <circle r="285" stroke="#9D6BFF" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="6 10" />
+        <circle r="225" stroke="#E6B86A" stroke-opacity="0.22" stroke-width="1.2" />
+        <line x1="-355" y1="0" x2="355" y2="0" stroke="#E6B86A" stroke-opacity="0.09" stroke-width="1" />
+        <line x1="0" y1="-355" x2="0" y2="355" stroke="#E6B86A" stroke-opacity="0.09" stroke-width="1" />
+      </g>
+
+      <g transform="translate(600, 380)" fill="#F5EFE6" fill-opacity="0.32">
+        <circle cx="0" cy="-285" r="7" />
+        <path d="M198,-205 A7,7 0 1,0 208,-195 A5.5,5.5 0 1,1 198,-205 Z" fill="#E6B86A" fill-opacity="0.45" />
+        <path d="M-206,-198 A7,7 0 1,1 -196,-188 A5.5,5.5 0 1,0 -206,-198 Z" fill="#E6B86A" fill-opacity="0.45" />
+        <circle cx="-285" cy="0" r="5" fill="#9D6BFF" fill-opacity="0.42" />
+        <circle cx="285" cy="0" r="5" fill="#9D6BFF" fill-opacity="0.42" />
+      </g>
+
+      <g fill="#E6B86A" fill-opacity="0.42">
+        <path d="M245 117 L248 123 L254 125 L248 127 L245 133 L242 127 L236 125 L242 123 Z" />
+        <path d="M995 175 L998 182 L1005 185 L998 188 L995 195 L992 188 L985 185 L992 182 Z" />
+        <path d="M290 625 L292.5 632 L299 635 L292.5 638 L290 645 L287.5 638 L281 635 L287.5 632 Z" />
+        <path d="M925 639 L928 646 L935 650 L928 654 L925 661 L922 654 L915 650 L922 646 Z" />
+      </g>
+      <g fill="#F5EFE6" fill-opacity="0.34">
+        <path d="M475 132 L477 137.5 L482 140 L477 142.5 L475 148 L473 142.5 L468 140 L473 137.5 Z" />
+        <path d="M725 137 L727 142.5 L732 145 L727 147.5 L725 153 L723 147.5 L718 145 L723 142.5 Z" />
+      </g>
+    </svg>
+
+    <div class="absolute inset-0 bg-gradient-to-b from-[#0D0A1A]/35 via-transparent to-[#0D0A1A]/85"></div>
+
+    <!-- Subtle Rotating Astrolabe Halo Behind Hero Core -->
+    <div aria-hidden="true" class="pointer-events-none absolute w-[340px] h-[340px] sm:w-[540px] sm:h-[540px] rounded-full tarot-halo tarot-halo-slow opacity-55"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center text-karot-moon py-14">
+      <div class="inline-flex items-center gap-2 bg-karot-surface/80 backdrop-blur-sm border border-karot-gold/40 text-xs sm:text-sm font-medium px-4 py-1.5 rounded-full mb-5 text-karot-gold gold-shimmer">
+        <span class="w-2 h-2 rounded-full bg-karot-gold animate-pulse"></span>
+        64 An Hải 15, Sơn Trà – Đà Nẵng • Chủ đề Tarot Vũ trụ • 24/7
+      </div>
+
+      <h1 class="font-serif text-3xl sm:text-5xl lg:text-[52px] font-bold leading-tight tracking-tight drop-shadow-sm">
+        Không gian Tarot Vũ trụ giữa lòng Đà Nẵng – <span class="italic text-karot-gold">Check-in tự động 24/7</span>
+      </h1>
+
+      <p class="mt-4 text-sm sm:text-lg text-karot-muted max-w-2xl mx-auto leading-relaxed">
+        Ban công thoáng mát, bếp &amp; gia vị đầy đủ, Smart TV 43 inch, máy giặt trong phòng, máy sấy &amp; bàn ủi hơi nước. Linh hoạt combo 4H, 9H, qua đêm và ngày đêm.
+      </p>
+
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-2 text-sm sm:text-base font-semibold text-karot-gold">
+        <span>Hotline:</span>
+        <a href="tel:0935899982" class="underline decoration-karot-gold/70 underline-offset-4 hover:text-white transition">0935.899.982</a>
+        <span class="text-karot-muted">•</span>
+        <span class="text-karot-moon/90 font-normal">64 An Hải 15, Sơn Trà – Đà Nẵng</span>
+      </div>
+
+      <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <a href="#danh-sach-phong" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-karot-gold hover:bg-karot-goldHover text-karot-cosmos font-bold px-7 py-3.5 rounded-full shadow-lg transition active:scale-95 gold-shimmer">
+          Xem phòng &amp; Bảng giá
+        </a>
+        <a href="tel:0935899982" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-karot-surface/80 hover:bg-karot-border backdrop-blur-sm border border-karot-border text-karot-moon font-semibold px-7 py-3.5 rounded-full transition active:scale-95">
+          Gọi ngay: 0935.899.982
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== COMPACT ROOMS & PRICE TABLES ===================== -->
+  <section id="danh-sach-phong" class="relative z-10 py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-7">
+      <span class="text-karot-gold font-bold text-xs uppercase tracking-widest">Arcana &amp; Hệ thống phòng nghỉ</span>
+      <h2 class="mt-1 font-serif text-2xl sm:text-4xl font-bold text-karot-moon">Chọn hạng phòng Tarot</h2>
+      <p class="mt-2 text-karot-muted text-xs sm:text-sm">
+        3 hạng phòng: <strong class="text-karot-gold">THE SUN</strong>, <strong class="text-karot-gold">THE MOON</strong>, <strong class="text-karot-gold">THE STAR</strong> • Phụ thu: <strong class="text-karot-gold">+80k/1h</strong> thêm giờ, <strong class="text-karot-gold">+100k</strong> thêm người.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-center gap-2 mb-6" role="tablist" aria-label="Bộ lọc hạng phòng">
+      <button type="button" role="tab" aria-selected="true" data-tier="all" class="tier-btn bg-karot-gold text-karot-cosmos border border-karot-gold px-4 py-2 rounded-full text-xs font-bold transition">
+        Tất cả (5)
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-tier="moon" class="tier-btn bg-karot-surface text-karot-moon border border-karot-border hover:border-karot-gold px-4 py-2 rounded-full text-xs font-semibold transition">
+        ☾ The Moon (3)
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-tier="sun" class="tier-btn bg-karot-surface text-karot-moon border border-karot-border hover:border-karot-gold px-4 py-2 rounded-full text-xs font-semibold transition">
+        ☼ The Sun (1)
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-tier="star" class="tier-btn bg-karot-surface text-karot-moon border border-karot-border hover:border-karot-gold px-4 py-2 rounded-full text-xs font-semibold transition">
+        ✦ The Star (1)
+      </button>
+    </div>
+
+    <div id="roomGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 min-h-[240px]"></div>
+
+    <!-- Compact Holiday / Tet Dates Banner -->
+    <div class="mt-6 bg-karot-surface/90 border border-karot-gold/45 rounded-2xl px-4 py-3.5 flex flex-col md:flex-row items-center justify-between gap-2 text-center md:text-left">
+      <p class="text-xs sm:text-sm text-karot-moon">
+        <strong class="text-karot-gold">Lịch áp dụng Bảng Giá Lễ / Tết:</strong>
+        Tết Dương Lịch <strong class="text-white">31/12/2026 – 01/01/2027</strong> • Tết Âm Lịch <strong class="text-white">02/02/2027 – 13/02/2027</strong>
+      </p>
+      <a href="#bang-gia-chi-tiet" class="text-xs font-bold text-karot-gold hover:text-white transition shrink-0">Xem bảng giá ↓</a>
+    </div>
+
+    <!-- 3-column combo price tables aligned with 3 room tiers -->
+    <div id="bang-gia-chi-tiet" class="mt-10">
+      <div class="text-center max-w-2xl mx-auto mb-6">
+        <span class="text-karot-gold font-bold text-xs uppercase tracking-widest">Minh bạch &amp; Rõ ràng</span>
+        <h3 class="mt-1 font-serif text-xl sm:text-3xl font-bold text-karot-moon">Bảng giá 3 hạng phòng (Thường &amp; Lễ/Tết)</h3>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- THE SUN -->
+        <div class="bg-[#FAF4EC] text-[#1E1930] rounded-2xl border border-karot-gold/70 shadow-lg overflow-hidden">
+          <div class="bg-gradient-to-r from-[#5C3A12] to-[#3B260E] text-[#FAF4EC] px-4 py-3.5 border-b border-karot-gold/40">
+            <span class="text-[10px] uppercase tracking-wider text-karot-gold font-semibold">Hạng ☼ • 64 An Hải 15, Sơn Trà</span>
+            <h4 class="font-serif text-lg font-bold">THE SUN</h4>
+          </div>
+          <div class="p-4 overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-left">
+              <thead>
+                <tr class="border-b border-[#D8CBB8] text-[#5B4F68]">
+                  <th class="py-2 pr-1 font-semibold">Khung giờ</th>
+                  <th class="py-2 px-1 text-center font-semibold">T2–T5</th>
+                  <th class="py-2 px-1 text-center font-semibold">T6–CN</th>
+                  <th class="py-2 pl-1 text-right font-semibold">Lễ/Tết</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#E7DDD0] font-medium text-[#1E1930]">
+                <tr><td class="py-2.5 pr-1 font-semibold">Combo 4H</td><td class="py-2.5 px-1 text-center">280k</td><td class="py-2.5 px-1 text-center">350k</td><td class="py-2.5 pl-1 text-right text-[#9A4E16] font-bold">450k</td></tr>
+                <tr><td class="py-2.5 pr-1 font-semibold">Combo 9H</td><td class="py-2.5 px-1 text-center">420k</td><td class="py-2.5 px-1 text-center">480k</td><td class="py-2.5 pl-1 text-right text-[#9A4E16] font-bold">620k</td></tr>
+                <tr><td class="py-2.5 pr-1 font-semibold">Qua đêm <span class="text-[10px] text-[#5B4F68] block">20h–9h</span></td><td class="py-2.5 px-1 text-center">420k</td><td class="py-2.5 px-1 text-center">480k</td><td class="py-2.5 pl-1 text-right text-[#9A4E16] font-bold">620k</td></tr>
+                <tr><td class="py-2.5 pr-1 font-semibold">Ngày đêm <span class="text-[10px] text-[#5B4F68] block">14h–12h</span></td><td class="py-2.5 px-1 text-center">490k</td><td class="py-2.5 px-1 text-center">580k</td><td class="py-2.5 pl-1 text-right text-[#9A4E16] font-bold">750k</td></tr>
+              </tbody>
+            </table>
+            <p class="mt-3 text-xs text-[#4A3F57]">Thêm giờ: <strong class="text-[#9A4E16]">+80k/1h</strong> • Thêm người: <strong class="text-[#9A4E16]">+100k</strong></p>
+          </div>
+        </div>
+
+        <!-- THE MOON -->
+        <div class="bg-[#F6EFE6] text-[#1E1930] rounded-2xl border border-karot-border shadow-lg overflow-hidden">
+          <div class="bg-gradient-to-r from-[#4A2B75] to-[#261642] text-[#FAF4EC] px-4 py-3.5 border-b border-karot-border">
+            <span class="text-[10px] uppercase tracking-wider text-karot-gold font-semibold">Hạng ☾ • 64 An Hải 15, Sơn Trà</span>
+            <h4 class="font-serif text-lg font-bold">THE MOON</h4>
+          </div>
+          <div class="p-4 overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-left">
+              <thead>
+                <tr class="border-b border-[#D8CBB8] text-[#5B4F68]">
+                  <th class="py-2 pr-1 font-semibold">Khung giờ</th>
+                  <th class="py-2 px-1 text-center font-semibold">T2–T5</th>
+                  <th class="py-2 px-1 text-center font-semibold">T6–CN</th>
+                  <th class="py-2 pl-1 text-right font-semibold">Lễ/Tết</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#E7DDD0] font-medium text-[#1E1930]">
+                <tr><td class="py-2.5 pr-1 font-semibold">Combo 4H</td><td class="py-2.5 px-1 text-center">280k</td><td class="py-2.5 px-1 text-center">350k</td><td class="py-2.5 pl-1 text-right text-[#5B2D91] font-bold">450k</td></tr>
+                <tr><td class="py-2.5 pr-1 font-semibold">Combo 9H</td><td class="py-2.5 px-1 text-center">420k</td><td class="py-2.5 px-1 text-center">480k</td><td class="py-2.5 pl-1 text-right text-[#5B2D91] font-bold">620k</td></tr>
+                <tr><td class="py-2.5 pr-1 font-semibold">Qua đêm <span class="text-[10px] text-[#5B4F68] block">20h–9h</span></td><td class="py-2.5 px-1 text-center">420k</td><td class="py-2.5 px-1 text-center">480k</td><td class="py-2.5 pl-1 text-right text-[#5B2D91] font-bold">620k</td></tr>
+                <tr><td class="py-2.5 pr-1 font-semibold">Ngày đêm <span class="text-[10px] text-[#5B4F68] block">14h–12h</span></td><td class="py-2.5 px-1 text-center">490k</td><td class="py-2.5 px-1 text-center">580k</td><td class="py-2.5 pl-1 text-right text-[#5B2D91] font-bold">750k</td></tr>
+              </tbody>
+            </table>
+            <p class="mt-3 text-xs text-[#4A3F57]">Thêm giờ: <strong class="text-[#5B2D91]">+80k/1h</strong> • Thêm người: <strong class="text-[#5B2D91]">+100k</strong></p>
+          </div>
+        </div>
+
+        <!-- THE STAR -->
+        <div class="bg-[#FAF4EC] text-[#1E1930] rounded-2xl border border-karot-border shadow-lg overflow-hidden">
+          <div class="bg-gradient-to-r from-[#223466] to-[#151D3B] text-[#FAF4EC] px-4 py-3.5 border-b border-karot-border">
+            <span class="text-[10px] uppercase tracking-wider text-karot-gold font-semibold">Hạng ✦ • 64 An Hải 15, Sơn Trà</span>
+            <h4 class="font-serif text-lg font-bold">THE STAR</h4>
+          </div>
+          <div class="p-4 overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-left">
+              <thead>
+                <tr class="border-b border-[#D8CBB8] text-[#5B4F68]">
+                  <th class="py-2 pr-1 font-semibold">Khung giờ</th>
+                  <th class="py-2 px-1 text-center font-semibold">T2–T5</th>
+                  <th class="py-2 px-1 text-center font-semibold">T6–CN</th>
+                  <th class="py-2 pl-1 text-right font-semibold">Lễ/Tết</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#E7DDD0] font-medium text-[#1E1930]">
+                <tr><td class="py-2.5 pr-1 font-semibold">Combo 4H</td><td class="py-2.5 px-1 text-center">280k</td><td class="py-2.5 px-1 text-center">350k</td><td class="py-2.5 pl-1 text-right text-[#1D4ED8] font-bold">450k</td></tr>
+                <tr><td class="py-2.5 pr-1 font-semibold">Combo 9H</td><td class="py-2.5 px-1 text-center">420k</td><td class="py-2.5 px-1 text-center">480k</td><td class="py-2.5 pl-1 text-right text-[#1D4ED8] font-bold">620k</td></tr>
+                <tr><td class="py-2.5 pr-1 font-semibold">Qua đêm <span class="text-[10px] text-[#5B4F68] block">20h–9h</span></td><td class="py-2.5 px-1 text-center">420k</td><td class="py-2.5 px-1 text-center">480k</td><td class="py-2.5 pl-1 text-right text-[#1D4ED8] font-bold">620k</td></tr>
+                <tr><td class="py-2.5 pr-1 font-semibold">Ngày đêm <span class="text-[10px] text-[#5B4F68] block">14h–12h</span></td><td class="py-2.5 px-1 text-center">490k</td><td class="py-2.5 px-1 text-center">580k</td><td class="py-2.5 pl-1 text-right text-[#1D4ED8] font-bold">750k</td></tr>
+              </tbody>
+            </table>
+            <p class="mt-3 text-xs text-[#4A3F57]">Thêm giờ: <strong class="text-[#1D4ED8]">+80k/1h</strong> • Thêm người: <strong class="text-[#1D4ED8]">+100k</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== COMPACT AMENITIES ===================== -->
+  <section id="tien-ich" class="relative z-10 py-12 sm:py-16 bg-karot-midnight/85 border-y border-karot-border">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="text-karot-gold font-bold text-xs uppercase tracking-widest">Trải nghiệm trọn vẹn</span>
+        <h2 class="mt-1 font-serif text-2xl sm:text-4xl font-bold text-karot-moon">Tiện ích nổi bật</h2>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5 sm:gap-4">
+        <div class="bg-karot-surface/90 rounded-2xl p-4 border border-karot-border text-center">
+          <h3 class="font-bold text-sm text-karot-gold">✦ Ban công</h3>
+          <p class="text-xs text-karot-muted mt-1">Thoáng mát, chill</p>
+        </div>
+        <div class="bg-karot-surface/90 rounded-2xl p-4 border border-karot-border text-center">
+          <h3 class="font-bold text-sm text-karot-gold">☾ Bếp &amp; gia vị</h3>
+          <p class="text-xs text-karot-muted mt-1">Nấu ăn tiện lợi</p>
+        </div>
+        <div class="bg-karot-surface/90 rounded-2xl p-4 border border-karot-border text-center">
+          <h3 class="font-bold text-sm text-karot-gold">☼ Smart TV 43"</h3>
+          <p class="text-xs text-karot-muted mt-1">Giải trí sắc nét</p>
+        </div>
+        <div class="bg-karot-surface/90 rounded-2xl p-4 border border-karot-border text-center">
+          <h3 class="font-bold text-sm text-karot-gold">✧ Máy giặt</h3>
+          <p class="text-xs text-karot-muted mt-1">Ngay trong phòng</p>
+        </div>
+        <div class="bg-karot-surface/90 rounded-2xl p-4 border border-karot-border text-center">
+          <h3 class="font-bold text-sm text-karot-gold">✦ Máy sấy</h3>
+          <p class="text-xs text-karot-muted mt-1">Nhanh gọn, sạch</p>
+        </div>
+        <div class="bg-karot-surface/90 rounded-2xl p-4 border border-karot-border text-center">
+          <h3 class="font-bold text-sm text-karot-gold">☾ Bàn ủi hơi</h3>
+          <p class="text-xs text-karot-muted mt-1">Chỉnh chu mọi lúc</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PRICE MODAL ===================== -->
+  <div id="priceModal" role="dialog" aria-modal="true" aria-labelledby="modalRoomName" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-karot-surface border border-karot-gold/50 rounded-3xl max-w-md w-full overflow-hidden arcane-modal-aura fade-in">
+      <div class="bg-gradient-to-r from-[#241944] to-[#16112B] text-white px-6 py-4 flex items-center justify-between border-b border-karot-border">
+        <div>
+          <span id="modalBranch" class="text-[11px] uppercase tracking-wider text-karot-gold font-semibold"></span>
+          <h3 id="modalRoomName" class="font-serif text-xl font-bold"></h3>
+          <p id="modalArcana" class="text-[11px] text-karot-muted italic"></p>
+        </div>
+        <button id="closeModalBtn" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white" aria-label="Đóng">✕</button>
+      </div>
+      <div class="p-5 sm:p-6">
+        <table class="w-full text-xs sm:text-sm text-left">
+          <thead>
+            <tr class="border-b border-karot-border text-karot-muted">
+              <th class="py-2 font-semibold">Khung giờ</th>
+              <th class="py-2 text-center font-semibold">T2–T5</th>
+              <th class="py-2 text-center font-semibold">T6–CN</th>
+              <th class="py-2 text-right font-semibold">Lễ/Tết</th>
+            </tr>
+          </thead>
+          <tbody id="modalPriceBody" class="divide-y divide-karot-border/50 font-medium text-karot-moon"></tbody>
+        </table>
+        <p class="mt-3 text-xs text-karot-muted">
+          Thêm giờ: <strong class="text-karot-gold">+80k/1h</strong> • Thêm người: <strong class="text-karot-gold">+100k</strong>
+        </p>
+        <p class="mt-1 text-[11px] text-karot-muted/90">
+          Lễ/Tết: Tết Dương Lịch 31/12/2026–01/01/2027 • Tết Âm Lịch 02/02/2027–13/02/2027.
+        </p>
+        <div class="mt-5 flex gap-3">
+          <a id="modalBookBtn" href="tel:0935899982" class="flex-1 text-center bg-karot-gold hover:bg-karot-goldHover text-karot-cosmos font-bold text-sm py-3 rounded-xl transition">Gọi đặt phòng</a>
+          <button id="modalCloseFooter" type="button" class="px-5 py-3 rounded-xl border border-karot-border text-karot-moon font-semibold text-sm hover:bg-karot-cosmos transition">Đóng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== ROOM DETAIL GALLERY MODAL (CLEAN, NO UPLOADER/MANIFEST) ===================== -->
+  <div id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailRoomTitle" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-karot-surface border border-karot-gold/60 rounded-3xl max-w-3xl w-full overflow-hidden arcane-modal-aura fade-in max-h-[92vh] flex flex-col">
+      <!-- Header -->
+      <div class="bg-gradient-to-r from-[#241944] to-[#16112B] text-white px-5 sm:px-7 py-4 flex items-center justify-between border-b border-karot-border shrink-0">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="detailTierBadge" class="border text-[10px] font-bold px-2.5 py-0.5 rounded-full"></span>
+            <span id="detailBranch" class="text-[11px] uppercase tracking-wider text-karot-gold font-semibold"></span>
+          </div>
+          <h3 id="detailRoomTitle" class="font-serif text-xl sm:text-2xl font-bold mt-1"></h3>
+          <p id="detailArcana" class="text-xs text-karot-muted italic"></p>
+        </div>
+        <button id="closeDetailBtn" type="button" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white shrink-0" aria-label="Đóng gallery">✕</button>
+      </div>
+
+      <!-- Body -->
+      <div class="p-4 sm:p-6 overflow-y-auto space-y-4">
+        <!-- Main Photo + Prev/Next -->
+        <div class="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-karot-cosmos border border-karot-border">
+          <img id="detailMainImg" src="" alt="" class="w-full h-full object-cover" />
+          <button id="prevPhotoBtn" type="button" aria-label="Ảnh trước" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-karot-cosmos/80 hover:bg-karot-gold hover:text-karot-cosmos text-karot-gold border border-karot-gold/50 flex items-center justify-center font-bold transition">
+            ‹
+          </button>
+          <button id="nextPhotoBtn" type="button" aria-label="Ảnh tiếp theo" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-karot-cosmos/80 hover:bg-karot-gold hover:text-karot-cosmos text-karot-gold border border-karot-gold/50 flex items-center justify-center font-bold transition">
+            ›
+          </button>
+          <div class="absolute bottom-3 right-3 flex items-center justify-end pointer-events-none">
+            <span id="detailCounter" class="bg-karot-cosmos/85 backdrop-blur-sm text-karot-gold text-xs font-bold px-3 py-1.5 rounded-full border border-karot-gold/40 shrink-0"></span>
+          </div>
+        </div>
+
+        <!-- Thumbnail Strip -->
+        <div id="detailThumbStrip" class="flex gap-2.5 overflow-x-auto pb-1"></div>
+
+        <!-- Tags & Quick Combo Summary -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 bg-karot-cosmos/80 border border-karot-border rounded-2xl p-4">
+          <div>
+            <p class="text-[11px] uppercase tracking-wider text-karot-gold font-bold mb-2">Tiện ích &amp; điểm nhấn</p>
+            <div id="detailTags" class="flex flex-wrap gap-1.5"></div>
+            <p id="detailNote" class="mt-2.5 text-[11px] text-karot-muted leading-relaxed"></p>
+          </div>
+          <div>
+            <p class="text-[11px] uppercase tracking-wider text-karot-gold font-bold mb-2">Tóm tắt combo nhanh</p>
+            <div id="detailPriceSummary" class="space-y-1.5 text-xs"></div>
+            <p class="mt-2 text-[11px] text-karot-muted">Thêm giờ: <strong class="text-karot-gold">+80k/1h</strong> • Thêm người: <strong class="text-karot-gold">+100k</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="px-5 sm:px-6 py-4 bg-karot-midnight border-t border-karot-border flex flex-wrap gap-3 shrink-0">
+        <a id="detailBookBtn" href="tel:0935899982" class="flex-1 min-w-[160px] text-center bg-karot-gold hover:bg-karot-goldHover text-karot-cosmos font-bold text-sm py-3 rounded-xl transition">
+          Gọi đặt phòng này
+        </a>
+        <button id="detailOpenPriceBtn" type="button" class="px-4 py-3 rounded-xl border border-karot-gold/50 text-karot-gold font-semibold text-sm hover:bg-karot-surface transition">
+          Bảng giá Lễ/Tết
+        </button>
+        <button id="closeDetailFooterBtn" type="button" class="px-5 py-3 rounded-xl border border-karot-border text-karot-moon font-semibold text-sm hover:bg-karot-cosmos transition">
+          Đóng
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== COMPACT FOOTER ===================== -->
+  <footer id="lien-he" class="relative z-10 bg-karot-midnight text-karot-muted border-t border-karot-border py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+      <div>
+        <div class="flex items-baseline gap-1.5">
+          <span class="font-sans text-2xl font-extrabold text-karot-moon">KAROT</span>
+          <span class="font-serif italic text-lg text-karot-gold">homestay</span>
+        </div>
+        <p class="mt-2 text-karot-muted">Chủ đề Tarot Vũ trụ • Check-in tự động 24/7 tại Sơn Trà, Đà Nẵng.</p>
+      </div>
+      <div class="space-y-1.5">
+        <p><strong class="text-karot-gold">Địa chỉ:</strong> 64 An Hải 15, Sơn Trà – Đà Nẵng</p>
+        <p><strong class="text-karot-gold">Hotline:</strong> 0935.899.982</p>
+        <p><strong class="text-karot-gold">Phụ thu:</strong> +80k/1h thêm giờ • +100k thêm người</p>
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <a href="https://www.facebook.com/search/top?q=Karot%20Homestay%20%C4%90%C3%A0%20N%E1%BA%B5ng" target="_blank" rel="noopener noreferrer" class="hover:text-karot-gold transition">→ Fanpage Facebook Karot Homestay</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=64+An+H%E1%BA%A3i+15%2C+S%C6%A1n+Tr%C3%A0%2C+%C4%90%C3%A0+N%E1%BA%B5ng" target="_blank" rel="noopener noreferrer" class="hover:text-karot-gold transition">→ Google Maps 64 An Hải 15, Sơn Trà</a>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto mt-8 pt-5 border-t border-karot-border/60 text-center text-xs text-karot-muted/80">
+      © <span id="yearNow"></span> Karot Homestay Đà Nẵng.
+    </div>
+  </footer>
+
+  <!-- FLOATING FACEBOOK & GOOGLE MAPS BUTTONS -->
+  <div class="fixed right-3.5 bottom-5 z-40 flex flex-col gap-2.5">
+    <a
+      href="https://www.facebook.com/search/top?q=Karot%20Homestay%20%C4%90%C3%A0%20N%E1%BA%B5ng"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Facebook Karot Homestay"
+      title="Facebook Karot Homestay"
+      class="w-11 h-11 rounded-full bg-[#1877F2] hover:brightness-110 text-white shadow-lg flex items-center justify-center transition active:scale-95"
+    >
+      <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M13.5 22v-8.2h2.7l.4-3.2h-3.1V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.5v3.2h2.8V22h3.2z" />
+      </svg>
+    </a>
+    <a
+      href="https://www.google.com/maps/search/?api=1&query=64+An+H%E1%BA%A3i+15%2C+S%C6%A1n+Tr%C3%A0%2C+%C4%90%C3%A0+N%E1%BA%B5ng"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Google Maps Karot Homestay"
+      title="Google Maps Karot Homestay"
+      class="w-11 h-11 rounded-full bg-karot-surface hover:bg-karot-gold hover:text-karot-cosmos text-karot-gold border border-karot-gold/50 shadow-lg flex items-center justify-center transition active:scale-95"
+    >
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-5.686 7-12a7 7 0 10-14 0c0 6.314 7 12 7 12z" />
+        <circle cx="12" cy="9" r="2.5" />
+      </svg>
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      const yearEl = document.getElementById('yearNow');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      // Subtle Cosmic Tarot Starfield & Dust Canvas
+      const dustCanvas = document.getElementById('tarotDustCanvas');
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (dustCanvas && dustCanvas.getContext && !prefersReducedMotion) {
+        const ctx = dustCanvas.getContext('2d');
+        const palette = [
+          'rgba(245, 239, 230, 0.72)',
+          'rgba(230, 184, 106, 0.78)',
+          'rgba(157, 107, 255, 0.65)'
+        ];
+        let particles = [];
+        let width = 0;
+        let height = 0;
+
+        function seedParticles() {
+          const count = Math.min(72, Math.max(28, Math.floor((width * height) / 24000)));
+          particles = Array.from({ length: count }, (_, idx) => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: 0.7 + Math.random() * 1.7,
+            vx: (Math.random() - 0.5) * 0.14,
+            vy: -0.06 - Math.random() * 0.14,
+            phase: Math.random() * Math.PI * 2,
+            speed: 0.008 + Math.random() * 0.015,
+            color: palette[idx % palette.length],
+            isSpark: idx % 9 === 0
+          }));
+        }
+
+        function resizeDustCanvas() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = window.innerWidth;
+          height = window.innerHeight;
+          dustCanvas.width = Math.floor(width * dpr);
+          dustCanvas.height = Math.floor(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          seedParticles();
+        }
+
+        function drawSpark(x, y, radius, alpha, color) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.globalAlpha = alpha;
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(-radius * 2.4, 0);
+          ctx.lineTo(radius * 2.4, 0);
+          ctx.moveTo(0, -radius * 2.4);
+          ctx.lineTo(0, radius * 2.4);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        let rafId = null;
+        function tickDust() {
+          ctx.clearRect(0, 0, width, height);
+          for (const p of particles) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.phase += p.speed;
+
+            if (p.y < -12) p.y = height + 12;
+            if (p.x < -12) p.x = width + 12;
+            if (p.x > width + 12) p.x = -12;
+
+            const alpha = 0.22 + 0.58 * (0.5 + 0.5 * Math.sin(p.phase));
+            if (p.isSpark) {
+              drawSpark(p.x, p.y, p.r * 1.35, alpha, p.color);
+            } else {
+              ctx.save();
+              ctx.globalAlpha = alpha;
+              ctx.fillStyle = p.color;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+            }
+          }
+          rafId = window.requestAnimationFrame(tickDust);
+        }
+
+        resizeDustCanvas();
+        window.addEventListener('resize', resizeDustCanvas, { passive: true });
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden && rafId) {
+            window.cancelAnimationFrame(rafId);
+            rafId = null;
+          } else if (!document.hidden && !rafId) {
+            rafId = window.requestAnimationFrame(tickDust);
+          }
+        });
+        rafId = window.requestAnimationFrame(tickDust);
+      }
+
+      // Generate Tarot SVG fallback artwork for room gallery slots
+      function makeTarotFallback(title, subtitle, accent = '#E6B86A') {
+        const safeTitle = String(title || 'KAROT').replace(/[<>&"]/g, '');
+        const safeSub = String(subtitle || 'Tarot Homestay').replace(/[<>&"]/g, '');
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#16112B"/>
+              <stop offset="55%" stop-color="#251942"/>
+              <stop offset="100%" stop-color="#120E24"/>
+            </linearGradient>
+          </defs>
+          <rect width="960" height="720" fill="url(#bg)"/>
+          <rect x="34" y="34" width="892" height="652" rx="28" fill="none" stroke="${accent}" stroke-opacity="0.65" stroke-width="3"/>
+          <rect x="54" y="54" width="852" height="612" rx="22" fill="none" stroke="${accent}" stroke-opacity="0.25" stroke-width="1.5" stroke-dasharray="10 8"/>
+          <circle cx="480" cy="245" r="78" fill="none" stroke="${accent}" stroke-opacity="0.45" stroke-width="2.5"/>
+          <text x="480" y="272" text-anchor="middle" font-family="Georgia, serif" font-size="72" fill="${accent}">✦</text>
+          <text x="480" y="395" text-anchor="middle" font-family="Georgia, serif" font-size="46" font-weight="bold" fill="#F5EFE6">${safeTitle}</text>
+          <text x="480" y="450" text-anchor="middle" font-family="sans-serif" font-size="23" fill="#B8ADD4">${safeSub}</text>
+          <text x="480" y="520" text-anchor="middle" font-family="monospace" font-size="20" fill="${accent}">KAROT Homestay • 64 An Hải 15, Sơn Trà</text>
+        </svg>`;
+        return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      }
+
+      function buildRoomGallery(folderSlug, roomName, tierLabel, accent, captions) {
+        return captions.map((label, i) => {
+          const index = i + 1;
+          return {
+            label,
+            src: `./assets/rooms/${folderSlug}/${index}.jpg`,
+            fallback: makeTarotFallback(`${roomName} • ${index}/5`, `${tierLabel} • ${label}`, accent)
+          };
+        });
+      }
+
+      const sharedTierPrices = [
+        { combo: 'Combo 4H', weekday: '280k', weekend: '350k', holiday: '450k' },
+        { combo: 'Combo 9H', weekday: '420k', weekend: '480k', holiday: '620k' },
+        { combo: 'Qua đêm (20h–9h)', weekday: '420k', weekend: '480k', holiday: '620k' },
+        { combo: 'Ngày đêm (14h–12h)', weekday: '490k', weekend: '580k', holiday: '750k' }
+      ];
+
+      const priceTables = {
+        sun: sharedTierPrices,
+        moon: sharedTierPrices,
+        star: sharedTierPrices
+      };
+
+      const tierMeta = {
+        sun: { label: 'THE SUN', glyph: '☼', badgeClass: 'bg-amber-500/20 text-amber-300 border-amber-400/50' },
+        moon: { label: 'THE MOON', glyph: '☾', badgeClass: 'bg-purple-500/20 text-purple-200 border-purple-400/50' },
+        star: { label: 'THE STAR', glyph: '✦', badgeClass: 'bg-sky-500/20 text-sky-200 border-sky-400/50' }
+      };
+
+      const rooms = [
+        {
+          id: 'MOON-101', name: 'The Moon 101', folder: 'the-moon-101', tier: 'moon', arcana: 'II • Hạng THE MOON', glyph: '☾',
+          branchShort: 'SƠN TRÀ', branchLabel: '64 An Hải 15, Sơn Trà', branchValue: '64 An Hải 15, Sơn Trà – Đà Nẵng',
+          priceKey: 'moon', fromPrice: '280k', tags: ['Ban công', 'Smart TV 43"'],
+          gallery: buildRoomGallery('the-moon-101', 'The Moon 101', 'Hạng THE MOON', '#C084FC', [
+            'Không gian chính', 'Góc giường & đèn ngủ', 'Khu bếp & bàn ăn', 'Ban công chill', 'Phòng tắm & tiện nghi'
+          ])
+        },
+        {
+          id: 'MOON-201', name: 'The Moon 201', folder: 'the-moon-201', tier: 'moon', arcana: 'X • Hạng THE MOON', glyph: '☾',
+          branchShort: 'SƠN TRÀ', branchLabel: '64 An Hải 15, Sơn Trà', branchValue: '64 An Hải 15, Sơn Trà – Đà Nẵng',
+          priceKey: 'moon', fromPrice: '280k', tags: ['Bếp & gia vị', 'Máy giặt'],
+          gallery: buildRoomGallery('the-moon-201', 'The Moon 201', 'Hạng THE MOON', '#C084FC', [
+            'Phòng ngủ chính', 'Khu bếp tiện nghi', 'Góc Smart TV', 'Máy giặt & máy sấy', 'Chi tiết decor Tarot'
+          ])
+        },
+        {
+          id: 'MOON-301', name: 'The Moon 301', folder: 'the-moon-301', tier: 'moon', arcana: 'XVIII • Hạng THE MOON', glyph: '☾',
+          branchShort: 'SƠN TRÀ', branchLabel: '64 An Hải 15, Sơn Trà', branchValue: '64 An Hải 15, Sơn Trà – Đà Nẵng',
+          priceKey: 'moon', fromPrice: '280k', tags: ['Máy sấy', 'Bàn ủi hơi'],
+          gallery: buildRoomGallery('the-moon-301', 'The Moon 301', 'Hạng THE MOON', '#C084FC', [
+            'Tổng thể phòng', 'Ánh sáng dịu êm', 'Góc làm việc & chill', 'Khu bếp nhỏ gọn', 'Ban công Sơn Trà'
+          ])
+        },
+        {
+          id: 'SUN-202', name: 'The Sun 202', folder: 'the-sun-202', tier: 'sun', arcana: 'XIX • Hạng THE SUN', glyph: '☼',
+          branchShort: 'SƠN TRÀ', branchLabel: '64 An Hải 15, Sơn Trà', branchValue: '64 An Hải 15, Sơn Trà – Đà Nẵng',
+          priceKey: 'sun', fromPrice: '280k', tags: ['Ban công', 'Bếp & gia vị', 'Tranh Tarot XIX'],
+          gallery: buildRoomGallery('the-sun-202', 'The Sun 202', 'Hạng THE SUN', '#E6B86A', [
+            'Giường đôi & cửa sổ tông cam đất',
+            'Smart TV & kệ gỗ trang trí',
+            'Bếp riêng mặt kính ngọc lam',
+            'Tranh Tarot XIX trên đầu giường',
+            'Tranh Tarot I mèo pha cà phê'
+          ]),
+          galleryNote: 'Không gian ấm áp tông Tarot The Sun, check-in tự động 24/7 tại 64 An Hải 15, Sơn Trà.'
+        },
+        {
+          id: 'STAR-302', name: 'The Star 302', folder: 'the-star-302', tier: 'star', arcana: 'XVII • Hạng THE STAR', glyph: '✦',
+          branchShort: 'SƠN TRÀ', branchLabel: '64 An Hải 15, Sơn Trà', branchValue: '64 An Hải 15, Sơn Trà – Đà Nẵng',
+          priceKey: 'star', fromPrice: '280k', tags: ['Smart TV 43"', 'Máy giặt'],
+          gallery: buildRoomGallery('the-star-302', 'The Star 302', 'Hạng THE STAR', '#38BDF8', [
+            'Không gian The Star', 'Góc thư giãn', 'Khu bếp & gia vị', 'Ban công thoáng mát', 'Chi tiết phòng'
+          ])
+        }
+      ];
+
+      const roomGrid = document.getElementById('roomGrid');
+      const tierBtns = document.querySelectorAll('.tier-btn');
+      let activeTier = 'all';
+
+      function renderRooms(filter = activeTier) {
+        activeTier = filter;
+        if (!roomGrid) return;
+        const filtered = activeTier === 'all' ? rooms : rooms.filter(r => r.tier === activeTier);
+        roomGrid.innerHTML = filtered.map(room => {
+          const t = tierMeta[room.tier];
+          const firstSlide = room.gallery[0] || {};
+          const fallbackSrc = firstSlide.fallback || makeTarotFallback(room.name, t.label, '#E6B86A');
+          const cardImg = firstSlide.src || fallbackSrc;
+          return `
+            <article class="bg-karot-surface/95 rounded-2xl overflow-hidden border border-karot-border hover:border-karot-gold/60 tarot-glow tarot-card-hover flex flex-col fade-in">
+              <div class="relative aspect-[4/3] overflow-hidden bg-karot-cosmos">
+                <img src="${cardImg}" onerror="this.onerror=null;this.src='${fallbackSrc}'" alt="Phòng ${room.name} - ${t.label}" class="w-full h-full object-cover" />
+                <span class="absolute top-2.5 left-2.5 bg-karot-cosmos/90 text-karot-gold border border-karot-gold/40 text-[10px] font-bold px-2.5 py-0.5 rounded-full">${room.branchShort}</span>
+                <span class="absolute top-2.5 right-2.5 border text-[10px] font-bold px-2.5 py-0.5 rounded-full ${t.badgeClass}">${t.glyph} ${t.label}</span>
+              </div>
+              <div class="p-4 sm:p-5 flex-1 flex flex-col">
+                <div class="flex items-baseline justify-between gap-2">
+                  <h3 class="font-serif text-lg sm:text-xl font-bold text-karot-moon truncate">${room.name}</h3>
+                  <span class="text-xs font-bold text-karot-gold shrink-0">Từ ${room.fromPrice}</span>
+                </div>
+                <p class="text-xs text-karot-muted italic truncate mt-0.5">${room.arcana}</p>
+                <div class="mt-2.5 flex flex-wrap gap-1.5">
+                  ${room.tags.map(tag => `<span class="bg-karot-cosmos text-karot-moon/90 border border-karot-border/70 text-[11px] px-2.5 py-0.5 rounded-full">${tag}</span>`).join('')}
+                </div>
+                <div class="mt-auto pt-4 flex items-center gap-2">
+                  <button type="button" data-open-detail="${room.id}" class="flex-1 bg-karot-cosmos hover:bg-karot-border text-karot-moon border border-karot-gold/40 text-xs font-bold py-2 px-2.5 rounded-xl transition">Xem chi tiết</button>
+                  <button type="button" data-open-modal="${room.id}" class="bg-karot-cosmos hover:bg-karot-border text-karot-gold border border-karot-border text-xs font-bold py-2 px-3 rounded-xl transition">Giá</button>
+                  <a href="tel:0935899982" class="bg-karot-gold hover:bg-karot-goldHover text-karot-cosmos text-xs font-bold py-2 px-3.5 rounded-xl transition">Gọi đặt</a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function handleRoomActionClick(e) {
+        const d = e.target.closest('[data-open-detail]');
+        if (d) return openDetailModal(d.dataset.openDetail);
+        const m = e.target.closest('[data-open-modal]');
+        if (m) return openPriceModal(m.dataset.openModal);
+      }
+
+      if (roomGrid) roomGrid.addEventListener('click', handleRoomActionClick);
+
+      // Room Detail Gallery Modal logic
+      const detailModal = document.getElementById('detailModal');
+      const detailMainImg = document.getElementById('detailMainImg');
+      const detailThumbStrip = document.getElementById('detailThumbStrip');
+      const detailCounter = document.getElementById('detailCounter');
+      let currentDetailRoom = null;
+      let currentPhotoIndex = 0;
+
+      function renderDetailSlide() {
+        if (!currentDetailRoom || !detailMainImg) return;
+        const gallery = currentDetailRoom.gallery || [];
+        if (!gallery.length) return;
+        const total = gallery.length;
+        currentPhotoIndex = ((currentPhotoIndex % total) + total) % total;
+        const item = gallery[currentPhotoIndex];
+        const t = tierMeta[currentDetailRoom.tier];
+        const fallback = item.fallback || makeTarotFallback(currentDetailRoom.name, item.label, '#E6B86A');
+
+        detailMainImg.onerror = () => {
+          detailMainImg.onerror = null;
+          detailMainImg.src = fallback;
+        };
+        detailMainImg.src = item.src || fallback;
+        detailMainImg.alt = `${currentDetailRoom.name} - ${item.label}`;
+        if (detailCounter) detailCounter.textContent = `${currentPhotoIndex + 1} / ${total}`;
+
+        if (detailThumbStrip) {
+          detailThumbStrip.innerHTML = gallery.map((g, idx) => {
+            const active = idx === currentPhotoIndex;
+            const gFallback = g.fallback || makeTarotFallback(currentDetailRoom.name, g.label, '#E6B86A');
+            const thumbSrc = g.src || gFallback;
+            return `
+              <button type="button" data-thumb-idx="${idx}" class="relative shrink-0 w-24 sm:w-28 aspect-[4/3] rounded-xl overflow-hidden border-2 transition ${active ? 'border-karot-gold ring-2 ring-karot-gold/40' : 'border-karot-border opacity-65 hover:opacity-100'}" aria-label="Xem ảnh ${g.label}">
+                <img src="${thumbSrc}" onerror="this.onerror=null;this.src='${gFallback}'" alt="${g.label}" class="w-full h-full object-cover" />
+                <span class="absolute inset-x-0 bottom-0 bg-black/75 text-[10px] text-karot-moon px-1.5 py-0.5 truncate">${g.label}</span>
+              </button>
+            `;
+          }).join('');
+        }
+
+        const tierBadge = document.getElementById('detailTierBadge');
+        if (tierBadge) {
+          tierBadge.className = `border text-[10px] font-bold px-2.5 py-0.5 rounded-full ${t.badgeClass}`;
+          tierBadge.textContent = `${t.glyph} ${t.label}`;
+        }
+      }
+
+      function openDetailModal(roomId) {
+        const room = rooms.find(r => r.id === roomId);
+        if (!room || !detailModal) return;
+        currentDetailRoom = room;
+        currentPhotoIndex = 0;
+
+        document.getElementById('detailBranch').textContent = room.branchLabel;
+        document.getElementById('detailRoomTitle').textContent = `Phòng ${room.name}`;
+        document.getElementById('detailArcana').textContent = room.arcana;
+        document.getElementById('detailTags').innerHTML = room.tags.map(tag => `<span class="bg-karot-surface text-karot-moon border border-karot-border text-xs px-2.5 py-1 rounded-full">${tag}</span>`).join('');
+        document.getElementById('detailNote').textContent = room.galleryNote || 'Check-in tự động 24/7, không gian sạch sẽ, hỗ trợ đặt combo linh hoạt.';
+
+        const rows = priceTables[room.priceKey] || [];
+        document.getElementById('detailPriceSummary').innerHTML = rows.map(r => `
+          <div class="flex items-center justify-between text-karot-moon/90 border-b border-karot-border/40 pb-1">
+            <span>${r.combo}</span>
+            <span class="text-karot-gold font-semibold">${r.weekday} – ${r.weekend} <span class="text-karot-muted font-normal">(Lễ ${r.holiday})</span></span>
+          </div>
+        `).join('');
+
+        renderDetailSlide();
+        detailModal.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+      }
+
+      function closeDetailModal() {
+        if (!detailModal) return;
+        detailModal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      }
+
+      if (detailThumbStrip) {
+        detailThumbStrip.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-thumb-idx]');
+          if (!btn) return;
+          currentPhotoIndex = Number(btn.dataset.thumbIdx);
+          renderDetailSlide();
+        });
+      }
+      document.getElementById('prevPhotoBtn')?.addEventListener('click', () => { currentPhotoIndex -= 1; renderDetailSlide(); });
+      document.getElementById('nextPhotoBtn')?.addEventListener('click', () => { currentPhotoIndex += 1; renderDetailSlide(); });
+      document.getElementById('closeDetailBtn')?.addEventListener('click', closeDetailModal);
+      document.getElementById('closeDetailFooterBtn')?.addEventListener('click', closeDetailModal);
+      detailModal?.addEventListener('click', (e) => { if (e.target === detailModal) closeDetailModal(); });
+      document.getElementById('detailBookBtn')?.addEventListener('click', () => {
+        closeDetailModal();
+      });
+      document.getElementById('detailOpenPriceBtn')?.addEventListener('click', () => {
+        const id = currentDetailRoom?.id;
+        closeDetailModal();
+        if (id) openPriceModal(id);
+      });
+
+      tierBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          tierBtns.forEach(b => {
+            b.setAttribute('aria-selected', 'false');
+            b.classList.remove('bg-karot-gold', 'text-karot-cosmos', 'border-karot-gold', 'font-bold');
+            b.classList.add('bg-karot-surface', 'text-karot-moon', 'border-karot-border', 'font-semibold');
+          });
+          btn.setAttribute('aria-selected', 'true');
+          btn.classList.add('bg-karot-gold', 'text-karot-cosmos', 'border-karot-gold', 'font-bold');
+          btn.classList.remove('bg-karot-surface', 'text-karot-moon', 'border-karot-border', 'font-semibold');
+          renderRooms(btn.dataset.tier);
+        });
+      });
+
+      // Price Modal logic
+      const priceModal = document.getElementById('priceModal');
+
+      function openPriceModal(roomId) {
+        const room = rooms.find(r => r.id === roomId);
+        if (!room || !priceModal) return;
+        const t = tierMeta[room.tier];
+        document.getElementById('modalBranch').textContent = room.branchLabel;
+        document.getElementById('modalRoomName').textContent = `Phòng ${room.name}`;
+        document.getElementById('modalArcana').textContent = `${t.glyph} Hạng ${t.label} • ${room.arcana}`;
+        document.getElementById('modalPriceBody').innerHTML = priceTables[room.priceKey].map(row => `
+          <tr>
+            <td class="py-2 font-semibold text-karot-moon">${row.combo}</td>
+            <td class="py-2 text-center">${row.weekday}</td>
+            <td class="py-2 text-center">${row.weekend}</td>
+            <td class="py-2 text-right text-karot-gold font-bold">${row.holiday}</td>
+          </tr>
+        `).join('');
+        priceModal.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+      }
+
+      function closePriceModal() {
+        if (!priceModal) return;
+        priceModal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      }
+
+      document.getElementById('closeModalBtn')?.addEventListener('click', closePriceModal);
+      document.getElementById('modalCloseFooter')?.addEventListener('click', closePriceModal);
+      document.getElementById('modalBookBtn')?.addEventListener('click', () => {
+        closePriceModal();
+      });
+      priceModal?.addEventListener('click', (e) => { if (e.target === priceModal) closePriceModal(); });
+
+      document.addEventListener('keydown', (e) => {
+        if (detailModal && !detailModal.classList.contains('hidden')) {
+          if (e.key === 'Escape') closeDetailModal();
+          if (e.key === 'ArrowLeft') { currentPhotoIndex -= 1; renderDetailSlide(); }
+          if (e.key === 'ArrowRight') { currentPhotoIndex += 1; renderDetailSlide(); }
+          return;
+        }
+        if (e.key === 'Escape' && priceModal && !priceModal.classList.contains('hidden')) closePriceModal();
+      });
+
+      renderRooms('all');
+    })();
+  </script>
+</body>
+</html>
