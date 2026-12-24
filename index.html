@@ -42,6 +42,7 @@
       background-color: #0D0A1A;
       color: #F5EFE6;
       overflow-x: hidden;
+      padding-bottom: 5.5rem; /* Space for fixed bottom toolbar */
     }
 
     /* Subtle cosmic starfield backdrop */
@@ -184,7 +185,7 @@
   <canvas id="tarotDustCanvas" aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 opacity-75"></canvas>
 
   <!-- ===================== STICKY HEADER ===================== -->
-  <header class="sticky top-0 z-40 bg-karot-cosmos/90 backdrop-blur-md border-b border-karot-border">
+  <header id="siteHeader" class="sticky top-0 z-40 bg-karot-cosmos/90 backdrop-blur-md border-b border-karot-border">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 sm:h-20">
         <a href="#" class="flex items-center gap-2.5 group">
@@ -205,13 +206,13 @@
         </a>
 
         <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-karot-muted">
-          <a href="#danh-sach-phong" class="hover:text-karot-gold transition">Phòng &amp; Bảng giá</a>
-          <a href="#tien-ich" class="hover:text-karot-gold transition">Tiện ích</a>
-          <a href="#lien-he" class="hover:text-karot-gold transition">Liên hệ</a>
+          <a href="#danh-sach-phong" data-scroll-target="#danh-sach-phong" class="hover:text-karot-gold transition">Phòng &amp; Bảng giá</a>
+          <a href="#tien-ich" data-scroll-target="#tien-ich" class="hover:text-karot-gold transition">Tiện ích</a>
+          <a href="#lien-he" data-scroll-target="#lien-he" class="hover:text-karot-gold transition">Liên hệ</a>
         </nav>
 
         <div class="flex items-center gap-2 sm:gap-3">
-          <a href="#danh-sach-phong" class="bg-karot-gold hover:bg-karot-goldHover text-karot-cosmos text-[11px] sm:text-xs font-bold px-3 sm:px-4 py-1.5 sm:py-2 rounded-full shadow-sm transition active:scale-95 whitespace-nowrap shrink-0 gold-shimmer">
+          <a href="#danh-sach-phong" data-scroll-target="#danh-sach-phong" class="bg-karot-gold hover:bg-karot-goldHover text-karot-cosmos text-[11px] sm:text-xs font-bold px-3 sm:px-4 py-1.5 sm:py-2 rounded-full shadow-sm transition active:scale-95 whitespace-nowrap shrink-0 gold-shimmer">
             Xem phòng ngay
           </a>
         </div>
@@ -298,7 +299,7 @@
       </div>
 
       <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
-        <a href="#danh-sach-phong" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-karot-gold hover:bg-karot-goldHover text-karot-cosmos font-bold px-7 py-3.5 rounded-full shadow-lg transition active:scale-95 gold-shimmer">
+        <a href="#danh-sach-phong" data-scroll-target="#danh-sach-phong" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-karot-gold hover:bg-karot-goldHover text-karot-cosmos font-bold px-7 py-3.5 rounded-full shadow-lg transition active:scale-95 gold-shimmer">
           Xem phòng &amp; Bảng giá
         </a>
         <a href="tel:0935899982" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-karot-surface/80 hover:bg-karot-border backdrop-blur-sm border border-karot-border text-karot-moon font-semibold px-7 py-3.5 rounded-full transition active:scale-95">
@@ -311,10 +312,13 @@
   <!-- ===================== COMPACT ROOMS & PRICE TABLES ===================== -->
   <section id="danh-sach-phong" class="relative z-10 py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
     <div class="text-center max-w-2xl mx-auto mb-7">
-      <span class="text-karot-gold font-bold text-xs uppercase tracking-widest"> Hệ thống phòng nghỉ </span>
+      <span class="text-karot-gold font-bold text-xs uppercase tracking-widest">Arcana &amp; Hệ thống phòng nghỉ</span>
       <h2 class="mt-1 font-serif text-2xl sm:text-4xl font-bold text-karot-moon">Chọn hạng phòng Tarot</h2>
       <p class="mt-2 text-karot-muted text-xs sm:text-sm">
         3 hạng phòng: <strong class="text-karot-gold">THE SUN</strong>, <strong class="text-karot-gold">THE MOON</strong>, <strong class="text-karot-gold">THE STAR</strong> • Phụ thu: <strong class="text-karot-gold">+80k/1h</strong> thêm giờ, <strong class="text-karot-gold">+100k</strong> thêm người.
+      </p>
+      <p class="mt-1.5 text-[11px] text-karot-muted/90 italic">
+        Lưu ý: Tên phòng &amp; phân hạng 3 tầng (THE SUN / THE MOON / THE STAR) giữ theo yêu cầu; toàn bộ giá combo, phụ thu, tiện ích, địa chỉ, hotline và lịch Lễ/Tết cập nhật trực tiếp từ ảnh tải lên.
       </p>
     </div>
 
@@ -341,7 +345,7 @@
         <strong class="text-karot-gold">Lịch áp dụng Bảng Giá Lễ / Tết:</strong>
         Tết Dương Lịch <strong class="text-white">31/12/2026 – 01/01/2027</strong> • Tết Âm Lịch <strong class="text-white">02/02/2027 – 13/02/2027</strong>
       </p>
-      <a href="#bang-gia-chi-tiet" class="text-xs font-bold text-karot-gold hover:text-white transition shrink-0">Xem bảng giá ↓</a>
+      <a href="#bang-gia-chi-tiet" data-scroll-target="#bang-gia-chi-tiet" class="text-xs font-bold text-karot-gold hover:text-white transition shrink-0">Xem bảng giá ↓</a>
     </div>
 
     <!-- 3-column combo price tables aligned with 3 room tiers -->
@@ -509,10 +513,9 @@
     </div>
   </div>
 
-  <!-- ===================== ROOM DETAIL GALLERY MODAL (CLEAN, NO UPLOADER/MANIFEST) ===================== -->
+  <!-- ===================== ROOM DETAIL GALLERY MODAL ===================== -->
   <div id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailRoomTitle" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
     <div class="bg-karot-surface border border-karot-gold/60 rounded-3xl max-w-3xl w-full overflow-hidden arcane-modal-aura fade-in max-h-[92vh] flex flex-col">
-      <!-- Header -->
       <div class="bg-gradient-to-r from-[#241944] to-[#16112B] text-white px-5 sm:px-7 py-4 flex items-center justify-between border-b border-karot-border shrink-0">
         <div>
           <div class="flex flex-wrap items-center gap-2">
@@ -525,9 +528,7 @@
         <button id="closeDetailBtn" type="button" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white shrink-0" aria-label="Đóng gallery">✕</button>
       </div>
 
-      <!-- Body -->
       <div class="p-4 sm:p-6 overflow-y-auto space-y-4">
-        <!-- Main Photo + Prev/Next -->
         <div class="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-karot-cosmos border border-karot-border">
           <img id="detailMainImg" src="" alt="" class="w-full h-full object-cover" />
           <button id="prevPhotoBtn" type="button" aria-label="Ảnh trước" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-karot-cosmos/80 hover:bg-karot-gold hover:text-karot-cosmos text-karot-gold border border-karot-gold/50 flex items-center justify-center font-bold transition">
@@ -536,20 +537,17 @@
           <button id="nextPhotoBtn" type="button" aria-label="Ảnh tiếp theo" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-karot-cosmos/80 hover:bg-karot-gold hover:text-karot-cosmos text-karot-gold border border-karot-gold/50 flex items-center justify-center font-bold transition">
             ›
           </button>
-          <div class="absolute bottom-3 right-3 flex items-center justify-end pointer-events-none">
-            <span id="detailCounter" class="bg-karot-cosmos/85 backdrop-blur-sm text-karot-gold text-xs font-bold px-3 py-1.5 rounded-full border border-karot-gold/40 shrink-0"></span>
+          <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
+            <span id="detailCounter" class="ml-auto bg-karot-cosmos/85 backdrop-blur-sm text-karot-gold text-xs font-bold px-3 py-1.5 rounded-full border border-karot-gold/40 shrink-0"></span>
           </div>
         </div>
 
-        <!-- Thumbnail Strip -->
         <div id="detailThumbStrip" class="flex gap-2.5 overflow-x-auto pb-1"></div>
 
-        <!-- Tags & Quick Combo Summary -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 bg-karot-cosmos/80 border border-karot-border rounded-2xl p-4">
           <div>
             <p class="text-[11px] uppercase tracking-wider text-karot-gold font-bold mb-2">Tiện ích &amp; điểm nhấn</p>
             <div id="detailTags" class="flex flex-wrap gap-1.5"></div>
-            <p id="detailNote" class="mt-2.5 text-[11px] text-karot-muted leading-relaxed"></p>
           </div>
           <div>
             <p class="text-[11px] uppercase tracking-wider text-karot-gold font-bold mb-2">Tóm tắt combo nhanh</p>
@@ -559,7 +557,6 @@
         </div>
       </div>
 
-      <!-- Footer -->
       <div class="px-5 sm:px-6 py-4 bg-karot-midnight border-t border-karot-border flex flex-wrap gap-3 shrink-0">
         <a id="detailBookBtn" href="tel:0935899982" class="flex-1 min-w-[160px] text-center bg-karot-gold hover:bg-karot-goldHover text-karot-cosmos font-bold text-sm py-3 rounded-xl transition">
           Gọi đặt phòng này
@@ -591,7 +588,7 @@
       </div>
       <div class="flex flex-col gap-1.5">
         <a href="https://www.facebook.com/search/top?q=Karot%20Homestay%20%C4%90%C3%A0%20N%E1%BA%B5ng" target="_blank" rel="noopener noreferrer" class="hover:text-karot-gold transition">→ Fanpage Facebook Karot Homestay</a>
-        <a href="https://www.google.com/maps/search/?api=1&query=64+An+H%E1%BA%A3i+15%2C+S%C6%A1n+Tr%C3%A0%2C+%C4%90%C3%A0+N%E1%BA%B5ng" target="_blank" rel="noopener noreferrer" class="hover:text-karot-gold transition">→ Google Maps 64 An Hải 15, Sơn Trà</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=64+An+H%E1%BA%A3i+15%2C+S%C6%A1n+Tr%C3%A0%2C+%C4%90%C3%A0%20N%E1%BA%B5ng" target="_blank" rel="noopener noreferrer" class="hover:text-karot-gold transition">→ Google Maps 64 An Hải 15, Sơn Trà</a>
       </div>
     </div>
     <div class="max-w-6xl mx-auto mt-8 pt-5 border-t border-karot-border/60 text-center text-xs text-karot-muted/80">
@@ -599,8 +596,8 @@
     </div>
   </footer>
 
-  <!-- FLOATING FACEBOOK & GOOGLE MAPS BUTTONS -->
-  <div class="fixed right-3.5 bottom-5 z-40 flex flex-col gap-2.5">
+  <!-- TWO SMALL FLOATING CIRCULAR BUTTONS POSITIONED CLEANLY ABOVE BOTTOM TOOLBAR -->
+  <div class="fixed right-3.5 bottom-24 z-40 flex flex-col gap-2.5">
     <a
       href="https://www.facebook.com/search/top?q=Karot%20Homestay%20%C4%90%C3%A0%20N%E1%BA%B5ng"
       target="_blank"
@@ -614,7 +611,7 @@
       </svg>
     </a>
     <a
-      href="https://www.google.com/maps/search/?api=1&query=64+An+H%E1%BA%A3i+15%2C+S%C6%A1n+Tr%C3%A0%2C+%C4%90%C3%A0+N%E1%BA%B5ng"
+      href="https://www.google.com/maps/search/?api=1&query=64+An+H%E1%BA%A3i+15%2C+S%C6%A1n+Tr%C3%A0%2C+%C4%90%C3%A0%20N%E1%BA%B5ng"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Google Maps Karot Homestay"
@@ -628,12 +625,59 @@
     </a>
   </div>
 
+  <!-- ===================== FIXED BOTTOM TOOLBAR ===================== -->
+  <nav
+    aria-label="Thanh công cụ nhanh"
+    class="fixed inset-x-0 bottom-0 z-40 bg-karot-midnight/95 backdrop-blur-md border-t border-karot-gold/40 shadow-[0_-8px_28px_rgba(0,0,0,0.65)]"
+  >
+    <div class="max-w-xl mx-auto px-3 py-2.5 flex items-center gap-2.5">
+      <button
+        type="button"
+        data-scroll-target="#danh-sach-phong"
+        class="flex-1 inline-flex items-center justify-center gap-2 bg-karot-surface hover:bg-karot-border text-karot-moon border border-karot-gold/50 font-bold text-xs sm:text-sm py-3 px-4 rounded-xl transition active:scale-95"
+      >
+        <span class="text-karot-gold" aria-hidden="true">✦</span>
+        <span>Hạng phòng</span>
+      </button>
+      <button
+        type="button"
+        data-scroll-target="#bang-gia-chi-tiet"
+        class="flex-1 inline-flex items-center justify-center gap-2 bg-karot-gold hover:bg-karot-goldHover text-karot-cosmos font-bold text-xs sm:text-sm py-3 px-4 rounded-xl shadow-md transition active:scale-95 gold-shimmer"
+      >
+        <span aria-hidden="true">☼</span>
+        <span>Bảng giá</span>
+      </button>
+    </div>
+  </nav>
+
   <script>
     (function () {
       const yearEl = document.getElementById('yearNow');
       if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-      // Subtle Cosmic Tarot Starfield & Dust Canvas
+      // Smooth scroll with sticky header offset
+      function scrollToTarget(selector) {
+        const target = document.querySelector(selector);
+        if (!target) return;
+        const header = document.getElementById('siteHeader');
+        const headerHeight = header ? header.getBoundingClientRect().height : 72;
+        const targetY = target.getBoundingClientRect().top + window.scrollY - headerHeight - 14;
+        window.scrollTo({
+          top: Math.max(0, targetY),
+          behavior: 'smooth'
+        });
+      }
+
+      document.querySelectorAll('[data-scroll-target]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          const selector = el.getAttribute('data-scroll-target');
+          if (!selector) return;
+          e.preventDefault();
+          scrollToTarget(selector);
+        });
+      });
+
+      // Subtle Cosmic Tarot Starfield & Dust Canvas (respects prefers-reduced-motion)
       const dustCanvas = document.getElementById('tarotDustCanvas');
       const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (dustCanvas && dustCanvas.getContext && !prefersReducedMotion) {
@@ -728,7 +772,6 @@
         rafId = window.requestAnimationFrame(tickDust);
       }
 
-      // Generate Tarot SVG fallback artwork for room gallery slots
       function makeTarotFallback(title, subtitle, accent = '#E6B86A') {
         const safeTitle = String(title || 'KAROT').replace(/[<>&"]/g, '');
         const safeSub = String(subtitle || 'Tarot Homestay').replace(/[<>&"]/g, '');
@@ -747,9 +790,9 @@
           <text x="480" y="272" text-anchor="middle" font-family="Georgia, serif" font-size="72" fill="${accent}">✦</text>
           <text x="480" y="395" text-anchor="middle" font-family="Georgia, serif" font-size="46" font-weight="bold" fill="#F5EFE6">${safeTitle}</text>
           <text x="480" y="450" text-anchor="middle" font-family="sans-serif" font-size="23" fill="#B8ADD4">${safeSub}</text>
-          <text x="480" y="520" text-anchor="middle" font-family="monospace" font-size="20" fill="${accent}">KAROT Homestay • 64 An Hải 15, Sơn Trà</text>
+          <text x="480" y="520" text-anchor="middle" font-family="monospace" font-size="20" fill="${accent}">Đặt ./assets/rooms/... hoặc bấm "Chọn ảnh thật"</text>
         </svg>`;
-        return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+        return data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)};
       }
 
       function buildRoomGallery(folderSlug, roomName, tierLabel, accent, captions) {
@@ -757,10 +800,27 @@
           const index = i + 1;
           return {
             label,
-            src: `./assets/rooms/${folderSlug}/${index}.jpg`,
-            fallback: makeTarotFallback(`${roomName} • ${index}/5`, `${tierLabel} • ${label}`, accent)
+            src: ./assets/rooms/${folderSlug}/${index}.jpg,
+            fallback: makeTarotFallback(${roomName} • ${index}/5, ${tierLabel} • ${label}, accent)
           };
         });
+      }
+
+      const LOCAL_PHOTO_STORAGE_KEY = 'karot_room_local_photos_v1';
+      let customRoomPhotos = {};
+      try {
+        const saved = localStorage.getItem(LOCAL_PHOTO_STORAGE_KEY);
+        if (saved) customRoomPhotos = JSON.parse(saved) || {};
+      } catch (_) {
+        customRoomPhotos = {};
+      }
+
+      function saveCustomRoomPhotos() {
+        try {
+          localStorage.setItem(LOCAL_PHOTO_STORAGE_KEY, JSON.stringify(customRoomPhotos));
+        } catch (_) {
+          // Ignore quota errors on large data URLs; session memory still works
+        }
       }
 
       const sharedTierPrices = [
@@ -818,7 +878,7 @@
             'Tranh Tarot XIX trên đầu giường',
             'Tranh Tarot I mèo pha cà phê'
           ]),
-          galleryNote: 'Không gian ấm áp tông Tarot The Sun, check-in tự động 24/7 tại 64 An Hải 15, Sơn Trà.'
+          galleryNote: 'Ưu tiên tải ./assets/rooms/the-sun-202/1.jpg .. 5.jpg; nếu chưa có file sẽ tự hiển thị khung Tarot hoặc ảnh bạn gắn từ máy.'
         },
         {
           id: 'STAR-302', name: 'The Star 302', folder: 'the-star-302', tier: 'star', arcana: 'XVII • Hạng THE STAR', glyph: '✦',
@@ -830,8 +890,25 @@
         }
       ];
 
+      function getEffectiveGallery(room) {
+        const uploaded = customRoomPhotos[room.id];
+        if (!Array.isArray(uploaded) || !uploaded.length) return room.gallery;
+        return room.gallery.map((item, idx) => {
+          if (uploaded[idx]) {
+            return { ...item, src: uploaded[idx], isCustom: true };
+          }
+          return item;
+        });
+      }
+
+      function getRoomCardImage(room) {
+        const effective = getEffectiveGallery(room);
+        return (effective[0] && effective[0].src) || makeTarotFallback(room.name, tierMeta[room.tier].label, '#E6B86A');
+      }
+
       const roomGrid = document.getElementById('roomGrid');
       const tierBtns = document.querySelectorAll('.tier-btn');
+
       let activeTier = 'all';
 
       function renderRooms(filter = activeTier) {
@@ -840,9 +917,8 @@
         const filtered = activeTier === 'all' ? rooms : rooms.filter(r => r.tier === activeTier);
         roomGrid.innerHTML = filtered.map(room => {
           const t = tierMeta[room.tier];
-          const firstSlide = room.gallery[0] || {};
-          const fallbackSrc = firstSlide.fallback || makeTarotFallback(room.name, t.label, '#E6B86A');
-          const cardImg = firstSlide.src || fallbackSrc;
+          const fallbackSrc = room.gallery[0]?.fallback || makeTarotFallback(room.name, t.label, '#E6B86A');
+          const cardImg = getRoomCardImage(room);
           return `
             <article class="bg-karot-surface/95 rounded-2xl overflow-hidden border border-karot-border hover:border-karot-gold/60 tarot-glow tarot-card-hover flex flex-col fade-in">
               <div class="relative aspect-[4/3] overflow-hidden bg-karot-cosmos">
@@ -857,7 +933,7 @@
                 </div>
                 <p class="text-xs text-karot-muted italic truncate mt-0.5">${room.arcana}</p>
                 <div class="mt-2.5 flex flex-wrap gap-1.5">
-                  ${room.tags.map(tag => `<span class="bg-karot-cosmos text-karot-moon/90 border border-karot-border/70 text-[11px] px-2.5 py-0.5 rounded-full">${tag}</span>`).join('')}
+                  ${room.tags.map(tag => <span class="bg-karot-cosmos text-karot-moon/90 border border-karot-border/70 text-[11px] px-2.5 py-0.5 rounded-full">${tag}</span>).join('')}
                 </div>
                 <div class="mt-auto pt-4 flex items-center gap-2">
                   <button type="button" data-open-detail="${room.id}" class="flex-1 bg-karot-cosmos hover:bg-karot-border text-karot-moon border border-karot-gold/40 text-xs font-bold py-2 px-2.5 rounded-xl transition">Xem chi tiết</button>
@@ -879,7 +955,6 @@
 
       if (roomGrid) roomGrid.addEventListener('click', handleRoomActionClick);
 
-      // Room Detail Gallery Modal logic
       const detailModal = document.getElementById('detailModal');
       const detailMainImg = document.getElementById('detailMainImg');
       const detailThumbStrip = document.getElementById('detailThumbStrip');
@@ -889,7 +964,7 @@
 
       function renderDetailSlide() {
         if (!currentDetailRoom || !detailMainImg) return;
-        const gallery = currentDetailRoom.gallery || [];
+        const gallery = getEffectiveGallery(currentDetailRoom);
         if (!gallery.length) return;
         const total = gallery.length;
         currentPhotoIndex = ((currentPhotoIndex % total) + total) % total;
@@ -902,8 +977,8 @@
           detailMainImg.src = fallback;
         };
         detailMainImg.src = item.src || fallback;
-        detailMainImg.alt = `${currentDetailRoom.name} - ${item.label}`;
-        if (detailCounter) detailCounter.textContent = `${currentPhotoIndex + 1} / ${total}`;
+        detailMainImg.alt = ${currentDetailRoom.name} - ${item.label};
+        if (detailCounter) detailCounter.textContent = ${currentPhotoIndex + 1} / ${total};
 
         if (detailThumbStrip) {
           detailThumbStrip.innerHTML = gallery.map((g, idx) => {
@@ -911,9 +986,8 @@
             const gFallback = g.fallback || makeTarotFallback(currentDetailRoom.name, g.label, '#E6B86A');
             const thumbSrc = g.src || gFallback;
             return `
-              <button type="button" data-thumb-idx="${idx}" class="relative shrink-0 w-24 sm:w-28 aspect-[4/3] rounded-xl overflow-hidden border-2 transition ${active ? 'border-karot-gold ring-2 ring-karot-gold/40' : 'border-karot-border opacity-65 hover:opacity-100'}" aria-label="Xem ảnh ${g.label}">
-                <img src="${thumbSrc}" onerror="this.onerror=null;this.src='${gFallback}'" alt="${g.label}" class="w-full h-full object-cover" />
-                <span class="absolute inset-x-0 bottom-0 bg-black/75 text-[10px] text-karot-moon px-1.5 py-0.5 truncate">${g.label}</span>
+              <button type="button" data-thumb-idx="${idx}" class="relative shrink-0 w-24 sm:w-28 aspect-[4/3] rounded-xl overflow-hidden border-2 transition ${active ? 'border-karot-gold ring-2 ring-karot-gold/40' : 'border-karot-border opacity-65 hover:opacity-100'}" aria-label="Xem ảnh ${currentDetailRoom.name} ${idx + 1}">
+                <img src="${thumbSrc}" onerror="this.onerror=null;this.src='${gFallback}'" alt="${currentDetailRoom.name} ${idx + 1}" class="w-full h-full object-cover" />
               </button>
             `;
           }).join('');
@@ -921,8 +995,8 @@
 
         const tierBadge = document.getElementById('detailTierBadge');
         if (tierBadge) {
-          tierBadge.className = `border text-[10px] font-bold px-2.5 py-0.5 rounded-full ${t.badgeClass}`;
-          tierBadge.textContent = `${t.glyph} ${t.label}`;
+          tierBadge.className = border text-[10px] font-bold px-2.5 py-0.5 rounded-full ${t.badgeClass};
+          tierBadge.textContent = ${t.glyph} ${t.label};
         }
       }
 
@@ -933,10 +1007,9 @@
         currentPhotoIndex = 0;
 
         document.getElementById('detailBranch').textContent = room.branchLabel;
-        document.getElementById('detailRoomTitle').textContent = `Phòng ${room.name}`;
+        document.getElementById('detailRoomTitle').textContent = Phòng ${room.name};
         document.getElementById('detailArcana').textContent = room.arcana;
-        document.getElementById('detailTags').innerHTML = room.tags.map(tag => `<span class="bg-karot-surface text-karot-moon border border-karot-border text-xs px-2.5 py-1 rounded-full">${tag}</span>`).join('');
-        document.getElementById('detailNote').textContent = room.galleryNote || 'Check-in tự động 24/7, không gian sạch sẽ, hỗ trợ đặt combo linh hoạt.';
+        document.getElementById('detailTags').innerHTML = room.tags.map(tag => <span class="bg-karot-surface text-karot-moon border border-karot-border text-xs px-2.5 py-1 rounded-full">${tag}</span>).join('');
 
         const rows = priceTables[room.priceKey] || [];
         document.getElementById('detailPriceSummary').innerHTML = rows.map(r => `
@@ -993,16 +1066,17 @@
         });
       });
 
-      // Price Modal logic
       const priceModal = document.getElementById('priceModal');
+      let currentModalRoomId = null;
 
       function openPriceModal(roomId) {
         const room = rooms.find(r => r.id === roomId);
         if (!room || !priceModal) return;
         const t = tierMeta[room.tier];
+        currentModalRoomId = roomId;
         document.getElementById('modalBranch').textContent = room.branchLabel;
-        document.getElementById('modalRoomName').textContent = `Phòng ${room.name}`;
-        document.getElementById('modalArcana').textContent = `${t.glyph} Hạng ${t.label} • ${room.arcana}`;
+        document.getElementById('modalRoomName').textContent = Phòng ${room.name};
+        document.getElementById('modalArcana').textContent = ${t.glyph} Hạng ${t.label} • ${room.arcana};
         document.getElementById('modalPriceBody').innerHTML = priceTables[room.priceKey].map(row => `
           <tr>
             <td class="py-2 font-semibold text-karot-moon">${row.combo}</td>
