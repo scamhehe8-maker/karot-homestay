@@ -255,6 +255,7 @@
 
         <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-[#F4E6D0]">
           <a href="#danh-sach-phong" class="hover:text-[#F3D28A] transition">Phòng &amp; Bảng giá</a>
+          <a href="#khung-gio-combo" class="hover:text-[#F3D28A] transition">Khung giờ combo</a>
           <a href="#tien-ich" class="hover:text-[#F3D28A] transition">Tiện ích</a>
           <a href="#lien-he" class="hover:text-[#F3D28A] transition">Liên hệ</a>
         </nav>
@@ -503,6 +504,49 @@
       </div>
     </div>
   </section>
+
+  <!-- BẮT ĐẦU MỤC COMBO -->
+<section id="khung-gio-combo">
+<style>
+  #khung-gio-combo{max-width:42rem;margin:2.5rem auto 0;padding:24px 14px;font-family:"Be Vietnam Pro",system-ui,sans-serif;color:#4A2208;background:#FFF6EC;border-radius:20px;scroll-margin-top:84px;box-sizing:border-box}
+  #khung-gio-combo *{box-sizing:border-box;margin:0;padding:0}
+  #khung-gio-combo h2{text-align:center;font-size:1.5rem;font-weight:800;margin-bottom:6px}
+  #khung-gio-combo .sub{text-align:center;font-size:.85rem;margin-bottom:16px}
+  #khung-gio-combo details{background:#FFFDF8;border:1.5px solid #D9824C;border-radius:16px;margin-top:10px}
+  #khung-gio-combo summary{display:flex;align-items:center;gap:12px;padding:14px;cursor:pointer;font-weight:800;list-style:none}
+  #khung-gio-combo summary::-webkit-details-marker{display:none}
+  #khung-gio-combo summary::after{content:"+";margin-left:auto;font-size:1.4rem;color:#B94F12}
+  #khung-gio-combo details[open] summary::after{content:"−"}
+  #khung-gio-combo summary:focus-visible{outline:3px solid #1F73C4}
+  #khung-gio-combo .icon{font-size:1.7rem;width:2rem;text-align:center;color:#C65A17}
+  #khung-gio-combo .body{padding:0 14px 16px 58px;font-size:.92rem;line-height:1.6}
+  #khung-gio-combo ul{list-style:none}
+  #khung-gio-combo li{margin-top:6px}
+  #khung-gio-combo b{display:inline-block;min-width:9.5em;text-align:center;border-radius:99px;padding:3px 12px;background:#FFD9B8}
+  #khung-gio-combo .dem b{background:#12335C;color:#fff}
+  #khung-gio-combo .note{margin-top:16px;padding:12px;border:1.5px dashed #D9824C;border-radius:99px;text-align:center;font-size:.82rem;font-style:italic}
+</style>
+  <h2>Các combo tại Karot</h2>
+  <p class="sub">Bấm vào từng combo để xem khung giờ</p>
+  <details open>
+    <summary><span class="icon">⏳&#xFE0E;</span>Combo giờ</summary>
+    <div class="body">Bạn có thể chọn linh hoạt khung giờ trong khoảng thời gian <b>9h đến 21h</b></div>
+  </details>
+  <details>
+    <summary><span class="icon">☀&#xFE0E;</span>Combo ban ngày</summary>
+    <div class="body"><ul><li><b>10h → 19h</b></li><li><b>11h → 20h</b></li><li><b>12h → 21h</b></li></ul></div>
+  </details>
+  <details>
+    <summary><span class="icon">☾&#xFE0E;</span>Combo qua đêm</summary>
+    <div class="body dem"><ul><li><b>20h → 9h</b> hôm sau</li><li><b>21h → 10h</b> hôm sau</li><li><b>22h → 11h</b> hôm sau</li></ul></div>
+  </details>
+  <details>
+    <summary><span class="icon">✦&#xFE0E;</span>Combo ngày – đêm</summary>
+    <div class="body dem"><ul><li><b>14h → 12h</b> hôm sau</li></ul></div>
+  </details>
+  <p class="note">Bạn cứ chọn thời gian mong muốn, Karot sẽ hỗ trợ chuẩn bị phòng phù hợp cho bạn nhé ♡</p>
+</section>
+<!-- KẾT THÚC MỤC COMBO -->
 
   <!-- ===================== COMPACT AMENITIES ===================== -->
   <section id="tien-ich" class="relative z-10 py-12 sm:py-16 bg-karot-parchment/80 border-y-2 border-karot-border">
