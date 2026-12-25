@@ -699,18 +699,21 @@
       hydrateHeroCards();
 
       // Tự nhận thêm ảnh: còn file số kế tiếp (6.jpg, 7.jpg...) thì thêm vào phòng
-      rooms.forEach(room => {
+      function loadMorePhotos(room) {
+        if (room.probed) return;
+        room.probed = true;
         (function next() {
           const n = room.gallery.length + 1;
-          const src = optimizeImg(`./assets/rooms/${room.folder}/${n}.jpg`);
+          const path = `./assets/rooms/${room.folder}/${n}.jpg`;
           const probe = new Image();
           probe.onload = () => {
-            room.gallery.push({ label: `Ảnh ${n}`, src, fallback: makeTarotFallback() });
+            room.gallery.push({ label: `Ảnh ${n}`, src: optimizeImg(path), fallback: path });
+            if (currentDetailRoom === room) renderDetailSlide();
             next();
           };
-          probe.src = src;
+          probe.src = path;
         })();
-      });
+      }
 
       // Hero card click opens detail modal
       document.querySelectorAll('[data-hero-room]').forEach(btn => {
@@ -839,6 +842,7 @@
           </div>
         `).join('');
 
+        loadMorePhotos(room);
         renderDetailSlide();
         detailModal.classList.remove('hidden');
         document.body.classList.add('overflow-hidden');
