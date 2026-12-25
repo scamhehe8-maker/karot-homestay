@@ -122,6 +122,9 @@
         linear-gradient(180deg, #14142e 0%, #2b2153 55%, #5a3560 100%);
       background-size: 180px 180px, 180px 180px, 180px 180px, auto, auto;
     }
+    /* Khung ảnh chi tiết vừa màn hình, hiện trọn ảnh */
+    #detailModal div:has(> #detailMainImg) { aspect-ratio: auto; height: min(48vh, 480px); flex-shrink: 0; }
+    #detailMainImg { object-fit: contain; background: #16243D; }
   </style>
 </head>
 <body class="font-sans antialiased selection:bg-karot-amber selection:text-karot-navyDark relative">
