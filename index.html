@@ -10,7 +10,7 @@
   <!-- Google Fonts: Cinzel Decorative, Cormorant Garamond, Playfair Display & Be Vietnam Pro -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
@@ -103,6 +103,11 @@
 
     @media (prefers-reduced-motion: reduce) {
       .hero-tarot-card { transition: none !important; }
+    }
+    .font-serif, .font-tarot, .tarot-display, .italic {
+      font-family: "Be Vietnam Pro", sans-serif !important;
+      letter-spacing: normal !important; font-variant-caps: normal !important;
+      font-style: normal !important; text-shadow: none !important;
     }
   </style>
 </head>
@@ -276,9 +281,7 @@
             <a href="#danh-sach-phong" class="btn-gold-ornate hover:brightness-110 text-[#1F150B] font-extrabold text-xs sm:text-sm px-6 py-3 rounded-full transition active:scale-95">
               Xem phòng &amp; Bảng giá
             </a>
-            <a href="https://zalo.me/0935899982" class="btn-teal-ornate hover:brightness-110 text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-full transition active:scale-95">
-              Nhắn Zalo 0935.899.982
-            </a>
+            <a href="https://zalo.me/0935899982" aria-label="Nhắn Zalo" title="Nhắn Zalo" class="w-11 h-11 shrink-0 rounded-full bg-[#0068FF] text-white flex items-center justify-center shadow-lg"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.5 3.4 6L4.5 21l4.3-2.2c1 .2 2.1.4 3.2.4 5.500 0 10-3.600 10-8.200S17.500 3 12 3z"/></svg></a>
           </div>
         </div>
 
@@ -434,7 +437,7 @@
           Lễ/Tết: Tết Dương Lịch 31/12/2026–01/01/2027 • Tết Âm Lịch 02/02/2027–13/02/2027.
         </p>
         <div class="mt-5 flex gap-3">
-          <a id="modalBookBtn" href="https://zalo.me/0935899982" class="flex-1 text-center bg-gradient-to-r from-karot-terra to-karot-amber hover:brightness-105 text-white font-extrabold text-sm py-3 rounded-xl shadow-md transition">Nhắn Zalo đặt phòng</a>
+          <a id="modalBookBtn" href="https://zalo.me/0935899982" aria-label="Nhắn Zalo" title="Nhắn Zalo" class="w-11 h-11 shrink-0 rounded-full bg-[#0068FF] text-white flex items-center justify-center shadow-lg"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.5 3.4 6L4.5 21l4.3-2.2c1 .2 2.1.4 3.2.4 5.500 0 10-3.600 10-8.200S17.500 3 12 3z"/></svg></a>
           <button id="modalCloseFooter" type="button" class="px-5 py-3 rounded-xl border-2 border-karot-border text-karot-navy font-bold text-sm hover:bg-karot-parchment transition">Đóng</button>
         </div>
       </div>
@@ -490,9 +493,7 @@
 
       <!-- Footer -->
       <div class="px-5 sm:px-6 py-4 bg-karot-parchment border-t-2 border-karot-border flex flex-wrap gap-3 shrink-0">
-        <a id="detailBookBtn" href="https://zalo.me/0935899982" class="flex-1 min-w-[160px] text-center bg-gradient-to-r from-karot-terra to-karot-amber hover:brightness-105 text-white font-extrabold text-sm py-3 rounded-xl shadow-md transition">
-          Nhắn Zalo đặt phòng này
-        </a>
+        <a id="detailBookBtn" href="https://zalo.me/0935899982" aria-label="Nhắn Zalo" title="Nhắn Zalo" class="w-11 h-11 shrink-0 rounded-full bg-[#0068FF] text-white flex items-center justify-center shadow-lg"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.5 3.4 6L4.5 21l4.3-2.2c1 .2 2.1.4 3.2.4 5.500 0 10-3.600 10-8.200S17.500 3 12 3z"/></svg></a>
         <button id="detailOpenPriceBtn" type="button" class="px-4 py-3 rounded-xl border-2 border-karot-terra text-karot-terra font-bold text-sm hover:bg-karot-card transition">
           Bảng giá Lễ/Tết
         </button>
@@ -530,6 +531,7 @@
 
   <!-- FLOATING FACEBOOK & GOOGLE MAPS BUTTONS -->
   <div class="fixed right-3.5 bottom-5 z-40 flex flex-col gap-2.5">
+    <a href="https://zalo.me/0935899982" aria-label="Nhắn Zalo" title="Nhắn Zalo" class="w-11 h-11 shrink-0 rounded-full bg-[#0068FF] text-white flex items-center justify-center shadow-lg"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.5 3.4 6L4.5 21l4.3-2.2c1 .2 2.1.4 3.2.4 5.500 0 10-3.600 10-8.200S17.500 3 12 3z"/></svg></a>
     <a
       href="https://www.facebook.com/share/1G6QC1iV1U/?mibextid=wwXIfr"
       target="_blank"
@@ -575,13 +577,23 @@
         return `https://wsrv.nl/?url=${encodeURIComponent(full)}&w=1200&q=75&output=webp`;
       }
 
+      // SỐ ẢNH MỖI PHÒNG: thêm ảnh 6.jpg, 7.jpg... vào thư mục phòng rồi sửa số ở đây
+      const SO_ANH = {
+        'the-moon-101': 5,
+        'the-moon-201': 5,
+        'the-moon-301': 5,
+        'the-sun-202': 5,
+        'the-star-302': 5
+      };
+
       function buildRoomGallery(folderSlug, roomName, tierLabel, tier, captions) {
-        return captions.map((label, i) => {
+        return Array.from({ length: SO_ANH[folderSlug] || captions.length }, (_, i) => {
+          const label = captions[i] || `Ảnh ${i + 1}`;
           const index = i + 1;
           return {
             label,
             src: optimizeImg(`./assets/rooms/${folderSlug}/${index}.jpg`),
-            fallback: makeTarotFallback(`${roomName} • ${index}/5`, `${tierLabel} • ${label}`, tier, i)
+            fallback: makeTarotFallback(`${roomName} • ${index}/${SO_ANH[folderSlug] || captions.length}`, `${tierLabel} • ${label}`, tier, i)
           };
         });
       }
@@ -733,7 +745,7 @@
                 <div class="mt-auto pt-4 flex items-center gap-2">
                   <button type="button" data-open-detail="${room.id}" class="flex-1 bg-karot-cream hover:bg-karot-parchment text-karot-navy border-2 border-karot-border text-xs font-bold py-2 px-2.5 rounded-xl transition">Xem chi tiết</button>
                   <button type="button" data-open-modal="${room.id}" class="bg-karot-cream hover:bg-karot-parchment text-karot-terra border-2 border-karot-terra/40 text-xs font-bold py-2 px-3 rounded-xl transition">Giá</button>
-                  <a href="https://zalo.me/0935899982" class="${ctaClass} hover:brightness-105 text-xs font-extrabold py-2 px-3.5 rounded-xl shadow-sm transition">Đặt qua Zalo</a>
+                  <a href="https://zalo.me/0935899982" aria-label="Nhắn Zalo" title="Nhắn Zalo" class="w-11 h-11 shrink-0 rounded-full bg-[#0068FF] text-white flex items-center justify-center shadow-lg"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.5 3.4 6L4.5 21l4.3-2.2c1 .2 2.1.4 3.2.4 5.500 0 10-3.600 10-8.200S17.500 3 12 3z"/></svg></a>
                 </div>
               </div>
             </article>
