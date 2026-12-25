@@ -53,12 +53,12 @@
     /* Warm sunlit vintage paper texture & subtle sparkle dots */
     .parchment-bg {
       background-image:
-        radial-gradient(2px 2px at 14% 18%, rgba(200, 82, 36, 0.22), transparent),
-        radial-gradient(1.5px 1.5px at 32% 68%, rgba(232, 158, 40, 0.28), transparent),
-        radial-gradient(2px 2px at 54% 26%, rgba(107, 60, 150, 0.16), transparent),
-        radial-gradient(1.5px 1.5px at 78% 16%, rgba(34, 54, 89, 0.20), transparent),
-        radial-gradient(2px 2px at 88% 64%, rgba(200, 82, 36, 0.18), transparent),
-        radial-gradient(1.5px 1.5px at 44% 88%, rgba(30, 107, 123, 0.18), transparent);
+        radial-gradient(2px 2px at 14% 18%, rgba(200, 82, 36, 0.20), transparent),
+        radial-gradient(1.5px 1.5px at 32% 68%, rgba(232, 158, 40, 0.25), transparent),
+        radial-gradient(2px 2px at 54% 26%, rgba(107, 60, 150, 0.14), transparent),
+        radial-gradient(1.5px 1.5px at 78% 16%, rgba(34, 54, 89, 0.18), transparent),
+        radial-gradient(2px 2px at 88% 64%, rgba(200, 82, 36, 0.16), transparent),
+        radial-gradient(1.5px 1.5px at 44% 88%, rgba(30, 107, 123, 0.16), transparent);
       animation: sparkleFloat 8s ease-in-out infinite alternate;
     }
 
@@ -67,42 +67,42 @@
       100% { opacity: 1; }
     }
 
-    .tarot-shadow {
-      box-shadow: 0 12px 30px -12px rgba(200, 82, 36, 0.22), 0 4px 12px -4px rgba(34, 54, 89, 0.10);
+    /* Cosmic twilight hero backdrop matching the reference image */
+    .cosmic-hero-bg {
+      background:
+        radial-gradient(circle at 50% 4%, rgba(248, 204, 114, 0.45) 0%, rgba(214, 134, 58, 0.18) 26%, transparent 56%),
+        radial-gradient(ellipse at 14% 48%, rgba(118, 54, 72, 0.55) 0%, transparent 52%),
+        radial-gradient(ellipse at 86% 52%, rgba(28, 104, 122, 0.52) 0%, transparent 52%),
+        linear-gradient(180deg, #1E1C36 0%, #2C213E 42%, #3A2738 78%, #543734 100%);
     }
 
-    /* Rotating sunlit astrolabe halo */
-    .sun-halo {
-      position: relative;
-      isolation: isolate;
+    .tarot-shadow {
+      box-shadow: 0 14px 32px -12px rgba(43, 32, 24, 0.22), 0 4px 12px -4px rgba(34, 54, 89, 0.10);
     }
-    .sun-halo::before {
-      content: "";
-      position: absolute;
-      inset: -16px;
-      border-radius: 9999px;
-      border: 2px dashed rgba(200, 82, 36, 0.32);
-      pointer-events: none;
-      z-index: -1;
-      animation: spinSlow 42s linear infinite;
+
+    /* Hero floating Tarot cards */
+    .hero-tarot-card {
+      background: linear-gradient(165deg, #FBF2E1 0%, #F1E1C4 100%);
+      border: 2px solid #D9B372;
+      box-shadow: 0 22px 45px rgba(10, 8, 20, 0.55), inset 0 0 0 1px rgba(255, 248, 224, 0.8);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
     }
-    .sun-halo::after {
-      content: "";
-      position: absolute;
-      inset: -34px;
-      border-radius: 9999px;
-      border: 1.5px solid rgba(232, 158, 40, 0.28);
-      pointer-events: none;
-      z-index: -1;
-      animation: spinReverse 64s linear infinite;
+    .hero-tarot-card:hover {
+      transform: translateY(-8px) scale(1.02) !important;
+      box-shadow: 0 28px 56px rgba(244, 194, 92, 0.35), 0 0 0 2px #F6C45E;
+      z-index: 30;
     }
-    @keyframes spinSlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
+
+    /* Ornate gold buttons matching reference */
+    .btn-gold-ornate {
+      background: linear-gradient(180deg, #E8BE69 0%, #C48A34 55%, #9B671E 100%);
+      border: 1.5px solid #F6DC9E;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.45);
     }
-    @keyframes spinReverse {
-      from { transform: rotate(360deg); }
-      to { transform: rotate(0deg); }
+    .btn-teal-ornate {
+      background: linear-gradient(180deg, #2B7E8E 0%, #1C5A68 65%, #133E49 100%);
+      border: 1.5px solid #7BC7D4;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.25);
     }
 
     /* Gentle shimmer on orange/gold CTA buttons */
@@ -149,11 +149,16 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    @keyframes floatMiniCard {
+      0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+      50% { transform: translateY(-6px) rotate(var(--rot, 0deg)); }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .parchment-bg, .sun-halo::before, .sun-halo::after, .gold-shimmer::after, .fade-in {
+      .parchment-bg, .gold-shimmer::after, .fade-in, .floating-mini-tarot {
         animation: none !important;
       }
-      .tarot-card-hover, .tarot-card-hover:hover {
+      .tarot-card-hover, .tarot-card-hover:hover, .hero-tarot-card, .hero-tarot-card:hover {
         transition: none !important;
         transform: none !important;
       }
@@ -165,20 +170,17 @@
   <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 parchment-bg"></div>
   <canvas id="tarotDustCanvas" aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 opacity-70"></canvas>
 
-  <!-- ===================== STICKY HEADER ===================== -->
-  <header class="sticky top-0 z-40 bg-karot-cream/92 backdrop-blur-md border-b-2 border-karot-border/80 shadow-sm">
+  <!-- ===================== STICKY HEADER (TWILIGHT COSMIC BAR) ===================== -->
+  <header class="sticky top-0 z-40 bg-[#1B192E]/95 backdrop-blur-md border-b border-[#D9B372]/45 shadow-md">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 sm:h-20">
+      <div class="flex items-center justify-between h-16 sm:h-[72px]">
         <a href="#" class="flex items-center gap-2.5 group">
-          <!-- Circular Tarot Sun / Moon / Star Emblem matching User's Logo -->
-          <span class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#FFF9F0] border-2 border-karot-terra flex items-center justify-center shadow-md shrink-0 group-hover:rotate-6 transition-transform" aria-hidden="true">
-            <svg class="w-10 h-10" viewBox="0 0 64 64" fill="none">
-              <!-- Dotted terracotta arch border -->
+          <!-- Circular Tarot Sun / Moon / Star Emblem -->
+          <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#FFF9F0] border-2 border-[#E6B85C] flex items-center justify-center shadow-md shrink-0 group-hover:rotate-6 transition-transform" aria-hidden="true">
+            <svg class="w-9 h-9" viewBox="0 0 64 64" fill="none">
               <path d="M12 31a20 20 0 0 1 40 0" stroke="#C85224" stroke-width="1.6" stroke-dasharray="2.2 2" />
-              <!-- Radiant Orange Sun -->
               <circle cx="32" cy="20" r="6.5" fill="#E87A24" />
               <path d="M32 7v4.5M32 28.5V32M19 20h4.5M40.5 20H45M22.8 10.8l3.2 3.2M38 26l3.2 3.2M41.2 10.8L38 14M26 26l-3.2 3.2" stroke="#C85224" stroke-width="1.8" stroke-linecap="round" />
-              <!-- Deep Navy Crescent Moon & Starburst -->
               <path d="M23 41a9.5 9.5 0 0 0 18 5.2A7.8 7.8 0 0 1 23 41Z" fill="#223659" />
               <path d="M36 37l1.3 3.1L40.5 41.4l-3.2 1.3L36 45.8l-1.3-3.1-3.2-1.3 3.2-1.3L36 37Z" fill="#223659" />
               <circle cx="28" cy="39" r="1" fill="#C85224" />
@@ -186,19 +188,18 @@
             </svg>
           </span>
           <span class="flex items-baseline gap-1.5 sm:gap-2">
-            <span class="font-tarot text-xl sm:text-3xl font-black tracking-tight text-karot-terra group-hover:text-karot-terraDark transition">KAROT</span>
-            <span class="font-serif italic text-base sm:text-xl font-bold text-karot-navy">homestay</span>
+            <span class="font-tarot text-lg sm:text-2xl font-black tracking-wide text-[#F3D28A] group-hover:text-white transition">KAROT HOMESTAY</span>
           </span>
         </a>
 
-        <nav class="hidden md:flex items-center gap-7 text-sm font-bold text-karot-navy">
-          <a href="#danh-sach-phong" class="hover:text-karot-terra transition">Phòng &amp; Bảng giá</a>
-          <a href="#tien-ich" class="hover:text-karot-terra transition">Tiện ích</a>
-          <a href="#lien-he" class="hover:text-karot-terra transition">Liên hệ</a>
+        <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-[#F4E6D0]">
+          <a href="#danh-sach-phong" class="hover:text-[#F3D28A] transition">Phòng &amp; Bảng giá</a>
+          <a href="#tien-ich" class="hover:text-[#F3D28A] transition">Tiện ích</a>
+          <a href="#lien-he" class="hover:text-[#F3D28A] transition">Liên hệ</a>
         </nav>
 
         <div class="flex items-center gap-2 sm:gap-3">
-          <a href="#danh-sach-phong" class="bg-gradient-to-r from-karot-terra to-karot-amber hover:brightness-105 text-white text-[11px] sm:text-xs font-extrabold px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full shadow-md transition active:scale-95 whitespace-nowrap shrink-0 gold-shimmer">
+          <a href="#danh-sach-phong" class="btn-gold-ornate hover:brightness-110 text-[#1F150B] text-[11px] sm:text-xs font-extrabold px-4 sm:px-5 py-2 sm:py-2.5 rounded-full transition active:scale-95 whitespace-nowrap shrink-0 gold-shimmer">
             Xem phòng ngay
           </a>
         </div>
@@ -206,112 +207,190 @@
     </div>
   </header>
 
-  <!-- ===================== HERO SECTION (SUNLIT VINTAGE TAROT ARCH) ===================== -->
-  <section class="relative min-h-[74vh] flex items-center justify-center overflow-hidden z-10 border-b-2 border-karot-border/70">
-    <!-- Warm sunlit cream -> peach -> amber radial gradient -->
-    <div
-      aria-hidden="true"
-      class="absolute inset-0"
-      style="background:
-        radial-gradient(circle at 50% 38%, rgba(255, 224, 150, 0.72) 0%, rgba(248, 198, 132, 0.42) 32%, rgba(251, 244, 232, 0.94) 72%, #FBF4E8 100%),
-        radial-gradient(ellipse at 12% 20%, rgba(200, 82, 36, 0.14) 0%, transparent 48%),
-        radial-gradient(ellipse at 88% 82%, rgba(34, 54, 89, 0.14) 0%, transparent 50%),
-        radial-gradient(ellipse at 85% 22%, rgba(107, 60, 150, 0.10) 0%, transparent 45%);"
-    ></div>
-
-    <!-- Decorative SVG Tarot Arch Frame, Radiating Sun, Crescent Moons & Stars -->
+  <!-- ===================== HERO SECTION (COSMIC TAROT ARCH + 3 OVERLAPPING ROOM CARDS) ===================== -->
+  <section class="relative cosmic-hero-bg overflow-hidden z-10 border-b-2 border-[#D9B372]/70">
+    <!-- Celestial Arch, Glowing Sun Emblem, Constellations & Side Tarot Cards SVG -->
     <svg
       aria-hidden="true"
-      viewBox="0 0 1200 760"
+      viewBox="0 0 1440 620"
       preserveAspectRatio="xMidYMid slice"
-      class="pointer-events-none absolute inset-0 w-full h-full opacity-80"
+      class="pointer-events-none absolute inset-0 w-full h-full"
       fill="none"
     >
-      <!-- Constellation lines -->
-      <g stroke="#C85224" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="4 6">
-        <polyline points="90,190 220,120 340,210 430,135" />
-        <polyline points="770,135 880,100 1000,190 1110,130" />
-        <polyline points="120,580 265,640 410,565" />
-        <polyline points="790,575 940,645 1090,545" />
-      </g>
+      <!-- Outer celestial arch pillars -->
+      <path d="M56,620 L56,220 A165,190 0 0,1 386,220 L386,620" stroke="#E5BE73" stroke-opacity="0.48" stroke-width="2" />
+      <path d="M72,620 L72,224 A149,174 0 0,1 370,224 L370,620" stroke="#E5BE73" stroke-opacity="0.24" stroke-width="1.2" stroke-dasharray="5 5" />
+      <path d="M1054,620 L1054,220 A165,190 0 0,1 1384,220 L1384,620" stroke="#7BC7D4" stroke-opacity="0.45" stroke-width="2" />
+      <path d="M1070,620 L1070,224 A149,174 0 0,1 1368,224 L1368,620" stroke="#7BC7D4" stroke-opacity="0.24" stroke-width="1.2" stroke-dasharray="5 5" />
 
-      <!-- Central Tarot Arch & Radiating Sun Rays -->
-      <g transform="translate(600, 390)">
-        <path d="M-360,340 L-360,-40 A360,330 0 0,1 360,-40 L360,340" stroke="#C85224" stroke-opacity="0.28" stroke-width="2.5" stroke-dasharray="6 5" />
-        <path d="M-335,340 L-335,-36 A335,306 0 0,1 335,-36 L335,340" stroke="#E89E28" stroke-opacity="0.35" stroke-width="1.5" />
-        <circle r="245" stroke="#C85224" stroke-opacity="0.18" stroke-width="1.2" />
-        <circle r="295" stroke="#223659" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="4 8" />
-        <!-- Soft Sunburst rays -->
-        <g stroke="#E89E28" stroke-opacity="0.25" stroke-width="2">
-          <line x1="0" y1="-210" x2="0" y2="-305" />
-          <line x1="148" y1="-148" x2="215" y2="-215" />
-          <line x1="-148" y1="-148" x2="-215" y2="-215" />
-          <line x1="210" y1="0" x2="305" y2="0" />
-          <line x1="-210" y1="0" x2="-305" y2="0" />
+      <!-- Glowing Golden Sun Emblem at Top Center -->
+      <g transform="translate(720, 74)">
+        <circle r="76" fill="#F4C45E" fill-opacity="0.14" />
+        <circle r="52" stroke="#F4C45E" stroke-opacity="0.65" stroke-width="1.5" stroke-dasharray="4 4" />
+        <circle r="34" fill="#2A203A" stroke="#F4C45E" stroke-width="2.2" />
+        <circle r="15" fill="#F4C45E" />
+        <path d="M-8 14 A14 14 0 0 0 14 8 A11 11 0 0 1 -8 14 Z" fill="#2A203A" />
+        <g stroke="#F4C45E" stroke-width="2" stroke-linecap="round">
+          <line x1="0" y1="-42" x2="0" y2="-66" />
+          <line x1="0" y1="42" x2="0" y2="62" />
+          <line x1="-42" y1="0" x2="-66" y2="0" />
+          <line x1="42" y1="0" x2="66" y2="0" />
+          <line x1="-30" y1="-30" x2="-52" y2="-52" />
+          <line x1="30" y1="-30" x2="52" y2="-52" />
+          <line x1="-30" y1="30" x2="-48" y2="48" />
+          <line x1="30" y1="30" x2="48" y2="48" />
         </g>
       </g>
 
-      <!-- Crescent moons & stars -->
-      <g>
-        <path d="M210,275 A16,16 0 1,0 232,298 A13,13 0 1,1 210,275 Z" fill="#223659" fill-opacity="0.45" />
-        <path d="M985,268 A16,16 0 1,1 963,291 A13,13 0 1,0 985,268 Z" fill="#6B3C96" fill-opacity="0.40" />
+      <!-- Constellations & stars -->
+      <g stroke="#F4C45E" stroke-opacity="0.42" stroke-width="1.1">
+        <polyline points="145,140 215,96 275,132 330,88" />
+        <polyline points="1130,105 1190,145 1265,92 1320,138" />
       </g>
+      <g fill="#F6D07C">
+        <circle cx="145" cy="140" r="2.5" />
+        <circle cx="215" cy="96" r="3" />
+        <circle cx="275" cy="132" r="2" />
+        <circle cx="330" cy="88" r="2.5" />
+        <circle cx="1130" cy="105" r="2.5" />
+        <circle cx="1190" cy="145" r="3" />
+        <circle cx="1265" cy="92" r="2.2" />
+        <circle cx="1320" cy="138" r="2.5" />
+      </g>
+      <!-- Crescent moons -->
+      <path d="M1285,175 A18,18 0 1,0 1308,198 A14,14 0 1,1 1285,175 Z" fill="#F4C45E" fill-opacity="0.78" />
+      <path d="M180,310 A12,12 0 1,1 165,326 A9,9 0 1,0 180,310 Z" fill="#F4C45E" fill-opacity="0.55" />
 
-      <!-- 4-point colorful Tarot stars -->
-      <g fill="#C85224" fill-opacity="0.55">
-        <path d="M220 108 L224 117 L233 120 L224 123 L220 132 L216 123 L207 120 L216 117 Z" />
-        <path d="M940 631 L944 641 L954 645 L944 649 L940 659 L936 649 L926 645 L936 641 Z" />
-      </g>
-      <g fill="#E89E28" fill-opacity="0.7">
-        <path d="M1000 176 L1004 186 L1014 190 L1004 194 L1000 204 L996 194 L986 190 L996 186 Z" />
-        <path d="M265 628 L269 637 L278 640 L269 643 L265 652 L261 643 L252 640 L261 637 Z" />
-      </g>
-      <g fill="#223659" fill-opacity="0.45">
-        <path d="M430 124 L433 132 L441 135 L433 138 L430 146 L427 138 L419 135 L427 132 Z" />
-        <path d="M770 124 L773 132 L781 135 L773 138 L770 146 L767 138 L759 135 L767 132 Z" />
-      </g>
+      <!-- Soft golden horizon mist -->
+      <ellipse cx="720" cy="605" rx="740" ry="62" fill="#E89E28" fill-opacity="0.16" />
     </svg>
 
-    <!-- Rotating Sun Astrolabe Ring -->
-    <div aria-hidden="true" class="pointer-events-none absolute w-[320px] h-[320px] sm:w-[500px] sm:h-[500px] rounded-full sun-halo opacity-60"></div>
+    <!-- Floating Mini Tarot Cards on Left & Right Edges (Desktop) -->
+    <div aria-hidden="true" class="hidden xl:flex floating-mini-tarot flex-col items-center justify-center absolute left-5 bottom-12 w-24 h-36 rounded-xl bg-gradient-to-b from-[#4C2B6E] to-[#261B38] border-2 border-[#E5BE73] shadow-2xl z-20" style="--rot:-12deg; transform:rotate(-12deg); animation: floatMiniCard 6s ease-in-out infinite;">
+      <span class="text-[#F6C45E] text-2xl">☾</span>
+      <span class="text-[9px] uppercase tracking-widest text-[#F4E6D0] mt-1 font-bold">Arcana</span>
+    </div>
+    <div aria-hidden="true" class="hidden xl:flex floating-mini-tarot flex-col items-center justify-center absolute left-20 bottom-5 w-20 h-32 rounded-xl bg-gradient-to-b from-[#9E3B16] to-[#4A2218] border-2 border-[#E5BE73] shadow-2xl z-20" style="--rot:14deg; transform:rotate(14deg); animation: floatMiniCard 7.2s ease-in-out infinite;">
+      <span class="text-[#F6C45E] text-xl">☼</span>
+      <span class="text-[8px] uppercase tracking-widest text-[#F4E6D0] mt-1 font-bold">Karot</span>
+    </div>
+    <div aria-hidden="true" class="hidden xl:flex floating-mini-tarot flex-col items-center justify-center absolute right-6 bottom-12 w-24 h-36 rounded-xl bg-gradient-to-b from-[#1E6B7B] to-[#162C42] border-2 border-[#7BC7D4] shadow-2xl z-20" style="--rot:11deg; transform:rotate(11deg); animation: floatMiniCard 6.5s ease-in-out infinite;">
+      <span class="text-[#9CE0EC] text-2xl">✦</span>
+      <span class="text-[9px] uppercase tracking-widest text-[#E6F7FA] mt-1 font-bold">Star</span>
+    </div>
 
-    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center text-karot-ink py-14">
-      <div class="inline-flex items-center gap-2 bg-karot-card/90 backdrop-blur-sm border-2 border-karot-amber text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full mb-5 text-karot-terra shadow-sm">
-        <span class="w-2.5 h-2.5 rounded-full bg-karot-terra animate-pulse"></span>
-        64 An Hải 15, Sơn Trà – Đà Nẵng • Chủ đề Tarot Vũ trụ • 24/7
-      </div>
+    <!-- Main Hero Container -->
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+        <!-- Left Hero Column -->
+        <div class="lg:col-span-6 text-left text-[#FFF8EB]">
+          <h1 class="font-tarot text-3xl sm:text-5xl lg:text-[46px] font-black leading-[1.12] tracking-wide text-[#FFF7E6] drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)]">
+            KAROT HOMESTAY<br />
+            <span class="text-[#F6D07C]">ĐÀ NẴNG</span>
+          </h1>
 
-      <h1 class="font-tarot text-3xl sm:text-5xl lg:text-[50px] font-black leading-tight tracking-tight text-karot-navy">
-        Không gian Tarot giữa lòng Đà Nẵng – <span class="font-serif italic text-karot-terra">Check-in tự động 24/7</span>
-      </h1>
+          <p class="mt-4 font-serif text-lg sm:text-2xl font-bold text-[#F9E7BE] leading-snug">
+            Không Gian Tarot Vũ Trụ Giữa Lòng Đà Nẵng — Check-in Tự Động 24/7
+          </p>
 
-      <p class="mt-4 text-sm sm:text-lg text-karot-muted max-w-2xl mx-auto leading-relaxed font-medium">
-        Ban công thoáng mát, bếp &amp; gia vị đầy đủ, Smart TV 43 inch, máy giặt trong phòng, máy sấy &amp; bàn ủi hơi nước. Linh hoạt combo 4H, 9H, qua đêm và ngày đêm.
-      </p>
+          <p class="mt-3 text-xs sm:text-sm text-[#EFE3CE]/90 max-w-xl leading-relaxed font-medium">
+            Ban công thoáng mát, bếp &amp; gia vị đầy đủ, Smart TV 43", máy giặt trong phòng, máy sấy &amp; bàn ủi hơi nước. Combo 4H, 9H, qua đêm và ngày đêm linh hoạt.
+          </p>
 
-      <div class="mt-5 flex flex-wrap items-center justify-center gap-2 text-sm sm:text-base font-bold text-karot-terra">
-        <span>Hotline:</span>
-        <a href="tel:0935899982" class="underline decoration-karot-amber decoration-2 underline-offset-4 hover:text-karot-navy transition">0935.899.982</a>
-        <span class="text-karot-amber">•</span>
-        <span class="text-karot-navy font-semibold">64 An Hải 15, Sơn Trà – Đà Nẵng</span>
-      </div>
+          <!-- Pill Badge with Hotline & Address -->
+          <div class="mt-5 inline-flex flex-wrap items-center gap-2 bg-[#1A1629]/80 border border-[#E5BE73]/60 text-[#F8E5B8] text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shadow-inner">
+            <span class="text-[#F6C45E]">☎</span>
+            <span>Hotline: <a href="tel:0935899982" class="font-extrabold text-white hover:text-[#F6C45E] underline decoration-[#E5BE73]/60 underline-offset-2">0935.899.982</a></span>
+            <span class="text-[#E5BE73]/70">•</span>
+            <span>64 An Hải 15, Sơn Trà, Đà Nẵng</span>
+          </div>
 
-      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
-        <a href="#danh-sach-phong" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-karot-terra to-karot-amber hover:brightness-105 text-white font-extrabold px-8 py-3.5 rounded-full shadow-lg transition active:scale-95 gold-shimmer">
-          Xem phòng &amp; Bảng giá
-        </a>
-        <a href="tel:0935899982" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-karot-card hover:bg-karot-navy hover:text-white border-2 border-karot-navy text-karot-navy font-bold px-8 py-3.5 rounded-full shadow-sm transition active:scale-95">
-          Gọi ngay: 0935.899.982
-        </a>
+          <!-- Dual Ornate CTA Buttons -->
+          <div class="mt-6 flex flex-wrap items-center gap-3.5">
+            <a href="#danh-sach-phong" class="btn-gold-ornate hover:brightness-110 text-[#1F150B] font-extrabold text-xs sm:text-sm px-6 py-3 rounded-full transition active:scale-95 gold-shimmer">
+              Xem phòng &amp; Bảng giá
+            </a>
+            <a href="tel:0935899982" class="btn-teal-ornate hover:brightness-110 text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-full transition active:scale-95">
+              ☎ Gọi ngay: 0935.899.982
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Hero Column: 3 Overlapping Tarot Room Cards (THE SUN, THE MOON, THE STAR) -->
+        <div class="lg:col-span-6 relative flex items-center justify-center pt-2 pb-4 lg:py-2">
+          <div class="relative w-full max-w-[540px] h-[310px] sm:h-[370px] flex items-center justify-center">
+            <!-- Left Card: THE SUN (SUN-202) -->
+            <button
+              type="button"
+              data-hero-room="SUN-202"
+              aria-label="Xem phòng The Sun 202"
+              class="hero-tarot-card absolute left-1 sm:left-3 top-6 w-[148px] sm:w-[186px] rounded-2xl p-2 text-left cursor-pointer z-10"
+              style="transform: rotate(-8deg);"
+            >
+              <div class="rounded-xl border border-[#C85224]/50 overflow-hidden bg-[#FFF9F0]">
+                <div class="flex items-center justify-center gap-1 py-1 bg-[#F7E5C6] text-[#9E3B16] text-[10px] font-extrabold">
+                  <span>☼</span><span>XIX</span>
+                </div>
+                <img id="heroCardSunImg" src="" alt="Phòng The Sun" class="w-full h-[185px] sm:h-[235px] object-cover" />
+                <div class="py-1.5 text-center font-tarot text-[11px] sm:text-xs font-black text-[#4A2218] bg-[#FBF1DF]">
+                  THE SUN
+                </div>
+              </div>
+            </button>
+
+            <!-- Center Card: THE MOON (MOON-101) -->
+            <button
+              type="button"
+              data-hero-room="MOON-101"
+              aria-label="Xem phòng The Moon 101"
+              class="hero-tarot-card relative w-[166px] sm:w-[214px] rounded-2xl p-2.5 text-left cursor-pointer z-20"
+            >
+              <div class="rounded-xl border border-[#6B3C96]/60 overflow-hidden bg-[#FFF9F0]">
+                <div class="flex items-center justify-center gap-1.5 py-1 bg-[#E9DDF5] text-[#4C2A6E] text-[10px] font-extrabold">
+                  <span>☾</span><span>XVIII</span><span>✦</span>
+                </div>
+                <img id="heroCardMoonImg" src="" alt="Phòng The Moon" class="w-full h-[215px] sm:h-[275px] object-cover" />
+                <div class="py-1.5 text-center font-tarot text-xs sm:text-sm font-black text-[#2C1E45] bg-[#F3ECFA]">
+                  THE MOON
+                </div>
+              </div>
+            </button>
+
+            <!-- Right Card: THE STAR (STAR-302) -->
+            <button
+              type="button"
+              data-hero-room="STAR-302"
+              aria-label="Xem phòng The Star 302"
+              class="hero-tarot-card absolute right-1 sm:right-3 top-7 w-[148px] sm:w-[186px] rounded-2xl p-2 text-left cursor-pointer z-10"
+              style="transform: rotate(8deg);"
+            >
+              <div class="rounded-xl border border-[#1E6B7B]/60 overflow-hidden bg-[#FFF9F0]">
+                <div class="flex items-center justify-center gap-1 py-1 bg-[#D6EEF3] text-[#154F5C] text-[10px] font-extrabold">
+                  <span>✦</span><span>XVII</span>
+                </div>
+                <img id="heroCardStarImg" src="" alt="Phòng The Star" class="w-full h-[185px] sm:h-[235px] object-cover" />
+                <div class="py-1.5 text-center font-tarot text-[11px] sm:text-xs font-black text-[#153D4B] bg-[#E8F5F8]">
+                  THE STAR
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- ===================== COMPACT ROOMS & PRICE TABLES ===================== -->
   <section id="danh-sach-phong" class="relative z-10 py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-    <div class="text-center max-w-2xl mx-auto mb-7">
-      <span class="text-karot-terra font-extrabold text-xs uppercase tracking-[0.2em]">✦ Arcana &amp; Hệ thống phòng nghỉ ✦</span>
-      <h2 class="mt-1 font-tarot text-2xl sm:text-4xl font-black text-karot-navy">Chọn hạng phòng Tarot</h2>
+    <div class="text-center max-w-3xl mx-auto mb-7">
+      <div class="flex items-center justify-center gap-3 text-[#B88432]">
+        <span class="h-[1.5px] w-14 sm:w-24 bg-gradient-to-r from-transparent to-[#C48A34]"></span>
+        <span class="text-sm">✦</span>
+        <span class="h-[1.5px] w-14 sm:w-24 bg-gradient-to-l from-transparent to-[#C48A34]"></span>
+      </div>
+      <h2 class="mt-2 font-tarot text-xl sm:text-3xl font-black text-[#3B2618] tracking-wide">
+        ARCANA &amp; HỆ THỐNG PHÒNG NGHỈ — CHỌN HẠNG PHÒNG TAROT
+      </h2>
       <p class="mt-2 text-karot-muted text-xs sm:text-sm font-medium">
         3 hạng phòng: <strong class="text-karot-terra">THE SUN</strong>, <strong class="text-karot-purple">THE MOON</strong>, <strong class="text-karot-teal">THE STAR</strong> • Phụ thu: <strong class="text-karot-terra">+80k/1h</strong> thêm giờ, <strong class="text-karot-terra">+100k</strong> thêm người.
       </p>
@@ -588,7 +667,7 @@
       </div>
       <div class="flex flex-col gap-2 text-sky-100">
         <a href="https://www.facebook.com/search/top?q=Karot%20Homestay%20%C4%90%C3%A0%20N%E1%BA%B5ng" target="_blank" rel="noopener noreferrer" class="hover:text-karot-amberLight transition">→ Fanpage Facebook Karot Homestay</a>
-        <a href="https://www.google.com/maps/search/?api=1&query=64+An+H%E1%BA%A3i+15%2C+S%C6%A1n+Tr%C3%A0%2C+%C4%90%C3%A0+N%E1%BA%B5ng" target="_blank" rel="noopener noreferrer" class="hover:text-karot-amberLight transition">→ Google Maps 64 An Hải 15, Sơn Trà</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=64+An+H%E1%BA%A3i+15%2C+S%C6%A1n+Tr%C3%A0%2C+%C4%90%C3%A0%20N%E1%BA%B5ng" target="_blank" rel="noopener noreferrer" class="hover:text-karot-amberLight transition">→ Google Maps 64 An Hải 15, Sơn Trà</a>
       </div>
     </div>
     <div class="max-w-6xl mx-auto mt-8 pt-5 border-t border-white/15 text-center text-xs text-sky-100/70">
@@ -611,7 +690,7 @@
       </svg>
     </a>
     <a
-      href="https://www.google.com/maps/search/?api=1&query=64+An+H%E1%BA%A3i+15%2C+S%C6%A1n+Tr%C3%A0%2C+%C4%90%C3%A0+N%E1%BA%B5ng"
+      href="https://www.google.com/maps/search/?api=1&query=64+An+H%E1%BA%A3i+15%2C+S%C6%A1n+Tr%C3%A0%2C+%C4%90%C3%A0%20N%E1%BA%B5ng"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Google Maps Karot Homestay"
@@ -668,7 +747,6 @@
           seedParticles();
         }
 
-        let rafId = null;
         function tickDust() {
           ctx.clearRect(0, 0, width, height);
           for (const p of particles) {
@@ -687,42 +765,59 @@
             ctx.fill();
             ctx.restore();
           }
-          rafId = window.requestAnimationFrame(tickDust);
+          window.requestAnimationFrame(tickDust);
         }
 
         resizeDustCanvas();
         window.addEventListener('resize', resizeDustCanvas, { passive: true });
-        rafId = window.requestAnimationFrame(tickDust);
+        window.requestAnimationFrame(tickDust);
       }
 
-      // Rich Colorful Inline SVG Tarot Card Illustrations (Fallback for every room)
-      function makeTarotFallback(title, subtitle, tier = 'sun') {
+      // Rich Warm Homestay Bedroom & Tarot Illustrations (Data-URI SVG)
+      function makeTarotFallback(title, subtitle, tier = 'sun', variant = 0) {
         const safeTitle = String(title || 'KAROT').replace(/[<>&"]/g, '');
         const safeSub = String(subtitle || 'Tarot Homestay').replace(/[<>&"]/g, '');
 
         const themes = {
-          sun: { c1: '#FFE09E', c2: '#F29F4B', c3: '#C85224', border: '#C85224', text: '#5E240E', glyph: '☼' },
-          moon: { c1: '#E5D4F7', c2: '#8B5CB5', c3: '#4A2B75', border: '#6B3C96', text: '#FFFFFF', glyph: '☾' },
-          star: { c1: '#CBEAF0', c2: '#2B8396', c3: '#1E3A5F', border: '#1E6B7B', text: '#FFFFFF', glyph: '✦' }
+          sun: { wall: '#F6E4C8', accent: '#C85224', blanket: '#D97B38', glow: '#FFE29A', glyph: '☼', label: 'THE SUN' },
+          moon: { wall: '#EDE3F7', accent: '#6B3C96', blanket: '#8C62B8', glow: '#F7D68A', glyph: '☾', label: 'THE MOON' },
+          star: { wall: '#DFF1F5', accent: '#1E6B7B', blanket: '#3B8E9F', glow: '#BCECF5', glyph: '✦', label: 'THE STAR' }
         };
         const th = themes[tier] || themes.sun;
 
         const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720">
           <defs>
-            <linearGradient id="cardBg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="${th.c1}"/>
-              <stop offset="55%" stop-color="${th.c2}"/>
-              <stop offset="100%" stop-color="${th.c3}"/>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${th.glow}"/>
+              <stop offset="100%" stop-color="${th.wall}"/>
             </linearGradient>
           </defs>
-          <rect width="960" height="720" fill="#FBF4E8"/>
-          <rect x="28" y="28" width="904" height="664" rx="28" fill="url(#cardBg)" stroke="${th.border}" stroke-width="6"/>
-          <rect x="52" y="52" width="856" height="616" rx="20" fill="none" stroke="#FFFDF8" stroke-opacity="0.7" stroke-width="2.5" stroke-dasharray="10 8"/>
-          <circle cx="480" cy="245" r="96" fill="#FFFDF8" fill-opacity="0.24" stroke="#FFFDF8" stroke-width="3"/>
-          <text x="480" y="282" text-anchor="middle" font-family="Georgia, serif" font-size="112" fill="#FFFDF8">${th.glyph}</text>
-          <text x="480" y="420" text-anchor="middle" font-family="Georgia, serif" font-size="48" font-weight="bold" fill="${th.text}">${safeTitle}</text>
-          <text x="480" y="476" text-anchor="middle" font-family="sans-serif" font-size="25" fill="${th.text}" opacity="0.92">${safeSub}</text>
-          <text x="480" y="545" text-anchor="middle" font-family="monospace" font-size="20" fill="${th.text}" opacity="0.8">KAROT Homestay • 64 An Hải 15, Sơn Trà</text>
+          <rect width="960" height="720" fill="${th.wall}"/>
+          <!-- Sunlit window & balcony -->
+          <rect x="64" y="64" width="320" height="390" rx="16" fill="url(#skyGrad)" stroke="#8B5A2B" stroke-width="10"/>
+          <line x1="224" y1="64" x2="224" y2="454" stroke="#8B5A2B" stroke-width="8"/>
+          <line x1="64" y1="255" x2="384" y2="255" stroke="#8B5A2B" stroke-width="8"/>
+          <circle cx="292" cy="145" r="46" fill="#F6C45E" opacity="0.8"/>
+          <!-- Hanging rattan lamp -->
+          <line x1="620" y1="0" x2="620" y2="130" stroke="#6E4726" stroke-width="4"/>
+          <ellipse cx="620" cy="155" rx="68" ry="38" fill="#D99B52" stroke="#8B5A2B" stroke-width="4"/>
+          <!-- Framed Tarot art above bed -->
+          <rect x="470" y="210" width="95" height="128" rx="8" fill="#FFFDF8" stroke="${th.accent}" stroke-width="5"/>
+          <text x="517" y="292" text-anchor="middle" font-size="54" fill="${th.accent}">${th.glyph}</text>
+          <rect x="585" y="210" width="95" height="128" rx="8" fill="#FFFDF8" stroke="${th.accent}" stroke-width="5"/>
+          <text x="632" y="292" text-anchor="middle" font-size="54" fill="#E89E28">✦</text>
+          <!-- Cozy bed -->
+          <rect x="330" y="420" width="540" height="220" rx="22" fill="#7D4E2D"/>
+          <rect x="355" y="445" width="490" height="175" rx="16" fill="#FFFDF8"/>
+          <rect x="385" y="388" width="185" height="74" rx="18" fill="#F5E9D6" stroke="#D8C3A5" stroke-width="3"/>
+          <rect x="595" y="388" width="185" height="74" rx="18" fill="#F5E9D6" stroke="#D8C3A5" stroke-width="3"/>
+          <path d="M355 505 Q590 480 845 505 L845 620 L355 620 Z" fill="${th.blanket}"/>
+          <!-- Floor rug -->
+          <ellipse cx="480" cy="672" rx="340" ry="30" fill="#E5C79B" opacity="0.75"/>
+          <!-- Subtle Tarot badge -->
+          <rect x="696" y="56" width="212" height="54" rx="27" fill="${th.accent}"/>
+          <text x="802" y="91" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="bold" fill="#FFFDF8">${th.glyph} ${th.label}</text>
+          <text x="480" y="704" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#4A3222">${safeTitle} • ${safeSub}</text>
         </svg>`;
         return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
       }
@@ -733,7 +828,7 @@
           return {
             label,
             src: `./assets/rooms/${folderSlug}/${index}.jpg`,
-            fallback: makeTarotFallback(`${roomName} • ${index}/5`, `${tierLabel} • ${label}`, tier)
+            fallback: makeTarotFallback(`${roomName} • ${index}/5`, `${tierLabel} • ${label}`, tier, i)
           };
         });
       }
@@ -753,22 +848,22 @@
 
       const tierMeta = {
         sun: {
-          label: 'THE SUN', glyph: '☼',
-          badgeClass: 'bg-karot-terra text-white border-karot-amberLight',
-          cardBorder: 'border-karot-terra/55 hover:border-karot-terra',
-          priceColor: 'text-karot-terra'
+          label: 'HẠNG THE SUN', glyph: '☼',
+          badgeClass: 'bg-[#FFF0D2] text-[#9E3B16] border-[#E89E28]',
+          cardBorder: 'border-[#D4A76A] hover:border-karot-terra',
+          priceColor: 'text-[#3B2618]'
         },
         moon: {
-          label: 'THE MOON', glyph: '☾',
-          badgeClass: 'bg-karot-purple text-white border-purple-200',
-          cardBorder: 'border-karot-purple/50 hover:border-karot-purple',
-          priceColor: 'text-karot-purple'
+          label: 'HẠNG THE MOON', glyph: '☾',
+          badgeClass: 'bg-[#5A3482] text-white border-[#9F77C9]',
+          cardBorder: 'border-[#8C6BB1]/60 hover:border-karot-purple',
+          priceColor: 'text-[#3B2618]'
         },
         star: {
-          label: 'THE STAR', glyph: '✦',
-          badgeClass: 'bg-karot-teal text-white border-sky-200',
-          cardBorder: 'border-karot-teal/55 hover:border-karot-teal',
-          priceColor: 'text-karot-teal'
+          label: 'HẠNG THE STAR', glyph: '✦',
+          badgeClass: 'bg-[#E2F4F7] text-[#155663] border-[#4895A5]',
+          cardBorder: 'border-[#5497A6]/60 hover:border-karot-teal',
+          priceColor: 'text-[#3B2618]'
         }
       };
 
@@ -820,6 +915,32 @@
         }
       ];
 
+      // Populate Hero 3 Tarot Card images
+      function hydrateHeroCards() {
+        const map = [
+          { elId: 'heroCardSunImg', roomId: 'SUN-202' },
+          { elId: 'heroCardMoonImg', roomId: 'MOON-101' },
+          { elId: 'heroCardStarImg', roomId: 'STAR-302' }
+        ];
+        map.forEach(({ elId, roomId }) => {
+          const img = document.getElementById(elId);
+          const room = rooms.find(r => r.id === roomId);
+          if (!img || !room || !room.gallery[0]) return;
+          const slide = room.gallery[0];
+          img.onerror = () => {
+            img.onerror = null;
+            img.src = slide.fallback;
+          };
+          img.src = slide.src || slide.fallback;
+        });
+      }
+      hydrateHeroCards();
+
+      // Hero card click opens detail modal
+      document.querySelectorAll('[data-hero-room]').forEach(btn => {
+        btn.addEventListener('click', () => openDetailModal(btn.dataset.heroRoom));
+      });
+
       const roomGrid = document.getElementById('roomGrid');
       const tierBtns = document.querySelectorAll('.tier-btn');
       let activeTier = 'all';
@@ -833,12 +954,19 @@
           const firstSlide = room.gallery[0] || {};
           const fallbackSrc = firstSlide.fallback || makeTarotFallback(room.name, t.label, room.tier);
           const cardImg = firstSlide.src || fallbackSrc;
+          const ctaClass = room.tier === 'moon'
+            ? 'bg-gradient-to-r from-[#6B3C96] to-[#4C2A6E] text-white'
+            : room.tier === 'star'
+              ? 'bg-gradient-to-r from-[#1E6B7B] to-[#154A57] text-white'
+              : 'bg-gradient-to-r from-[#E8BE69] to-[#C48A34] text-[#22160A]';
           return `
             <article class="bg-karot-card rounded-2xl overflow-hidden border-2 ${t.cardBorder} tarot-shadow tarot-card-hover flex flex-col fade-in">
-              <div class="relative aspect-[4/3] overflow-hidden bg-karot-parchment">
-                <img src="${cardImg}" onerror="this.onerror=null;this.src='${fallbackSrc}'" alt="Phòng ${room.name} - ${t.label}" class="w-full h-full object-cover" />
-                <span class="absolute top-2.5 left-2.5 bg-karot-navy/90 text-karot-amberLight border border-karot-amber/60 text-[10px] font-bold px-2.5 py-0.5 rounded-full">${room.branchShort}</span>
-                <span class="absolute top-2.5 right-2.5 border text-[10px] font-bold px-2.5 py-0.5 rounded-full ${t.badgeClass}">${t.glyph} ${t.label}</span>
+              <div class="relative aspect-[4/3] overflow-hidden bg-karot-parchment p-2 pb-0">
+                <div class="relative w-full h-full rounded-xl overflow-hidden border border-[#D9B372]/70">
+                  <img src="${cardImg}" onerror="this.onerror=null;this.src='${fallbackSrc}'" alt="Phòng ${room.name} - ${t.label}" class="w-full h-full object-cover" />
+                  <span class="absolute top-2 left-2 bg-karot-navy/90 text-karot-amberLight border border-karot-amber/60 text-[10px] font-bold px-2.5 py-0.5 rounded-full">${room.branchShort}</span>
+                  <span class="absolute top-2 right-2 border text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${t.badgeClass}">${t.glyph} ${t.label}</span>
+                </div>
               </div>
               <div class="p-4 sm:p-5 flex-1 flex flex-col">
                 <div class="flex items-baseline justify-between gap-2">
@@ -852,7 +980,7 @@
                 <div class="mt-auto pt-4 flex items-center gap-2">
                   <button type="button" data-open-detail="${room.id}" class="flex-1 bg-karot-cream hover:bg-karot-parchment text-karot-navy border-2 border-karot-border text-xs font-bold py-2 px-2.5 rounded-xl transition">Xem chi tiết</button>
                   <button type="button" data-open-modal="${room.id}" class="bg-karot-cream hover:bg-karot-parchment text-karot-terra border-2 border-karot-terra/40 text-xs font-bold py-2 px-3 rounded-xl transition">Giá</button>
-                  <a href="tel:0935899982" class="bg-gradient-to-r from-karot-terra to-karot-amber hover:brightness-105 text-white text-xs font-extrabold py-2 px-3.5 rounded-xl shadow-sm transition">Gọi đặt</a>
+                  <a href="tel:0935899982" class="${ctaClass} hover:brightness-105 text-xs font-extrabold py-2 px-3.5 rounded-xl shadow-sm transition">Gọi đặt</a>
                 </div>
               </div>
             </article>
@@ -987,7 +1115,7 @@
         const t = tierMeta[room.tier];
         document.getElementById('modalBranch').textContent = room.branchLabel;
         document.getElementById('modalRoomName').textContent = `Phòng ${room.name}`;
-        document.getElementById('modalArcana').textContent = `${t.glyph} Hạng ${t.label} • ${room.arcana}`;
+        document.getElementById('modalArcana').textContent = `${t.glyph} ${t.label} • ${room.arcana}`;
         document.getElementById('modalPriceBody').innerHTML = priceTables[room.priceKey].map(row => `
           <tr>
             <td class="py-2 font-bold text-karot-ink">${row.combo}</td>
