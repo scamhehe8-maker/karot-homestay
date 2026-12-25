@@ -7,10 +7,10 @@
   <title>KAROT Homestay Đà Nẵng — Không Gian Tarot 24/7</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Cinzel Decorative, Playfair Display & Be Vietnam Pro -->
+  <!-- Google Fonts: Cinzel Decorative, Cormorant Garamond, Playfair Display & Be Vietnam Pro -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Cinzel+Decorative:wght@700;900&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
@@ -18,8 +18,8 @@
         extend: {
           fontFamily: {
             sans: ['"Be Vietnam Pro"', 'sans-serif'],
-            serif: ['"Playfair Display"', 'serif'],
-            tarot: ['"Cinzel Decorative"', '"Playfair Display"', 'serif'],
+            serif: ['"Cormorant Garamond"', '"Playfair Display"', 'serif'],
+            tarot: ['"Cinzel Decorative"', '"Cormorant Garamond"', '"Playfair Display"', 'serif'],
           },
           colors: {
             karot: {
@@ -78,6 +78,19 @@
 
     .tarot-shadow {
       box-shadow: 0 14px 32px -12px rgba(43, 32, 24, 0.22), 0 4px 12px -4px rgba(34, 54, 89, 0.10);
+    }
+
+    /* Engraved Tarot typography with crisp Vietnamese diacritic fallback */
+    .font-tarot {
+      font-family: "Cinzel Decorative", "Cormorant Garamond", "Playfair Display", serif;
+      letter-spacing: 0.08em;
+      text-shadow: 0 1px 0 rgba(246, 196, 94, 0.28), 0 2px 10px rgba(34, 20, 10, 0.18);
+    }
+    .tarot-display {
+      font-family: "Cormorant Garamond", "Cinzel Decorative", "Playfair Display", serif;
+      letter-spacing: 0.06em;
+      font-variant-caps: small-caps;
+      text-shadow: 0 1px 0 rgba(246, 196, 94, 0.35), 0 4px 18px rgba(10, 8, 20, 0.45);
     }
 
     /* Hero floating Tarot cards */
@@ -174,21 +187,66 @@
   <header class="sticky top-0 z-40 bg-[#1B192E]/95 backdrop-blur-md border-b border-[#D9B372]/45 shadow-md">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 sm:h-[72px]">
-        <a href="#" class="flex items-center gap-2.5 group">
-          <!-- Circular Tarot Sun / Moon / Star Emblem -->
-          <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#FFF9F0] border-2 border-[#E6B85C] flex items-center justify-center shadow-md shrink-0 group-hover:rotate-6 transition-transform" aria-hidden="true">
-            <svg class="w-9 h-9" viewBox="0 0 64 64" fill="none">
-              <path d="M12 31a20 20 0 0 1 40 0" stroke="#C85224" stroke-width="1.6" stroke-dasharray="2.2 2" />
-              <circle cx="32" cy="20" r="6.5" fill="#E87A24" />
-              <path d="M32 7v4.5M32 28.5V32M19 20h4.5M40.5 20H45M22.8 10.8l3.2 3.2M38 26l3.2 3.2M41.2 10.8L38 14M26 26l-3.2 3.2" stroke="#C85224" stroke-width="1.8" stroke-linecap="round" />
-              <path d="M23 41a9.5 9.5 0 0 0 18 5.2A7.8 7.8 0 0 1 23 41Z" fill="#223659" />
-              <path d="M36 37l1.3 3.1L40.5 41.4l-3.2 1.3L36 45.8l-1.3-3.1-3.2-1.3 3.2-1.3L36 37Z" fill="#223659" />
-              <circle cx="28" cy="39" r="1" fill="#C85224" />
-              <circle cx="43" cy="37" r="1" fill="#E89E28" />
+        <a href="#" class="flex items-center gap-2.5 group shrink-0">
+          <!-- Circular KAROT HOMESTAY Tarot emblem cropped from screenshot (swap to ./assets/logo-karot-homestay.png if desired) -->
+          <span class="w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-[#FBF4E8] border-[3px] border-[#E0B158] flex items-center justify-center shadow-[0_0_0_1px_rgba(246,196,94,0.35),0_4px_12px_rgba(0,0,0,0.35)] shrink-0 overflow-hidden group-hover:rotate-6 transition-transform" aria-hidden="true">
+            <svg class="w-full h-full" viewBox="0 0 120 120" fill="none">
+              <defs>
+                <path id="karotBottomArc" d="M 17 65 A 43 43 0 0 0 103 65" />
+                <linearGradient id="karotMoonGrad" x1="60" y1="74" x2="60" y2="96" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#374C75" />
+                  <stop offset="100%" stop-color="#1E3052" />
+                </linearGradient>
+              </defs>
+              <!-- Warm cream circular badge surface -->
+              <circle cx="60" cy="60" r="59" fill="#FAF2E4" />
+              <!-- Arched vintage border with sawtooth ticks -->
+              <path d="M 24 55 V 46 A 36 36 0 0 1 96 46 V 55" stroke="#C55D28" stroke-width="2.2" fill="none" />
+              <path d="M 27.5 55 V 46.5 A 32.5 32.5 0 0 1 92.5 46.5 V 55" stroke="#C55D28" stroke-width="2.4" stroke-dasharray="1.8 2.4" fill="none" />
+              <!-- Radiant orange sun -->
+              <g fill="#E37723" stroke="#B6521C" stroke-width="0.6">
+                <circle cx="60" cy="36" r="10.5" />
+                <polygon points="60,15 62.6,25 57.4,25" />
+                <polygon points="60,57 62.6,47 57.4,47" />
+                <polygon points="39,36 49,33.4 49,38.6" />
+                <polygon points="81,36 71,33.4 71,38.6" />
+                <polygon points="45.2,21.2 53.5,27.2 49.8,30.9" />
+                <polygon points="74.8,50.8 66.5,44.8 70.2,41.1" />
+                <polygon points="74.8,21.2 68.8,29.5 65.1,25.8" />
+                <polygon points="45.2,50.8 51.2,42.5 54.9,46.2" />
+                <polygon points="52.2,17.2 57.4,25.8 53.3,27.5" />
+                <polygon points="67.8,17.2 66.7,27.5 62.6,25.8" />
+                <polygon points="52.2,54.8 53.3,44.5 57.4,46.2" />
+                <polygon points="67.8,54.8 62.6,46.2 66.7,44.5" />
+              </g>
+              <!-- Stars & filigree flourishes around the sun -->
+              <path d="M 34 31 L 35.1 33.9 L 38 35 L 35.1 36.1 L 34 39 L 32.9 36.1 L 30 35 L 32.9 33.9 Z" fill="#C55D28" />
+              <path d="M 86 31 L 87.1 33.9 L 90 35 L 87.1 36.1 L 86 39 L 84.9 36.1 L 82 35 L 84.9 33.9 Z" fill="#C55D28" />
+              <circle cx="43" cy="25" r="1.2" fill="#C55D28" />
+              <circle cx="77" cy="25" r="1.2" fill="#C55D28" />
+              <path d="M 27.5 54.5 C 29.5 50.5 34.5 50.5 35.5 53.5 C 33.5 53 32 54.5 32.5 55.5 Z" fill="#B6521C" />
+              <path d="M 92.5 54.5 C 90.5 50.5 85.5 50.5 84.5 53.5 C 86.5 53 88 54.5 87.5 55.5 Z" fill="#B6521C" />
+              <!-- KAROT wordmark -->
+              <text x="60" y="67.5" text-anchor="middle" font-family="'Cinzel Decorative', 'Cormorant Garamond', Georgia, serif" font-size="14.5" font-weight="900" letter-spacing="1.2" fill="#BD5321">KAROT</text>
+              <!-- Lower arched frame, crescent moon & stars -->
+              <path d="M 31 73 H 89 A 30 24 0 0 1 60 95 A 30 24 0 0 1 31 73 Z" stroke="#364C74" stroke-width="1.4" fill="none" />
+              <path d="M 34 75.5 H 86 A 26 20 0 0 1 60 92.5 A 26 20 0 0 1 34 75.5 Z" stroke="#364C74" stroke-width="1.6" stroke-dasharray="1.6 2.2" fill="none" />
+              <path d="M 48 80.5 A 13.5 13.5 0 0 0 72 80.5 A 11.2 11.2 0 0 1 48 80.5 Z" fill="url(#karotMoonGrad)" />
+              <path d="M 60 76.5 L 61.5 80.8 L 65.8 82.3 L 61.5 83.8 L 60 88.1 L 58.5 83.8 L 54.2 82.3 L 58.5 80.8 Z" fill="#293C5E" />
+              <circle cx="44.5" cy="78" r="1.2" fill="#293C5E" />
+              <circle cx="75.5" cy="78" r="1.2" fill="#293C5E" />
+              <!-- HOMESTAY curved text along bottom arc -->
+              <text font-family="'Cinzel Decorative', 'Cormorant Garamond', Georgia, serif" font-size="8.6" font-weight="900" letter-spacing="2.4" fill="#24385B">
+                <textPath href="#karotBottomArc" startOffset="50%" text-anchor="middle">HOMESTAY</textPath>
+              </text>
+              <circle cx="22.5" cy="76" r="1.4" fill="#24385B" />
+              <circle cx="97.5" cy="76" r="1.4" fill="#24385B" />
             </svg>
           </span>
+          <!-- Optional PNG swap: replace the SVG above with <img src="./assets/logo-karot-homestay.png" alt="KAROT Homestay" class="w-full h-full object-cover" /> -->
           <span class="flex items-baseline gap-1.5 sm:gap-2">
-            <span class="font-tarot text-lg sm:text-2xl font-black tracking-wide text-[#F3D28A] group-hover:text-white transition">KAROT HOMESTAY</span>
+            <span class="font-tarot text-lg sm:text-2xl font-black tracking-wide text-[#F3D28A] group-hover:text-white transition">KAROT</span>
+            <span class="font-serif italic text-sm sm:text-lg font-bold text-[#FBF4E8]/90">homestay</span>
           </span>
         </a>
 
@@ -284,7 +342,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
         <!-- Left Hero Column -->
         <div class="lg:col-span-6 text-left text-[#FFF8EB]">
-          <h1 class="font-tarot text-3xl sm:text-5xl lg:text-[46px] font-black leading-[1.12] tracking-wide text-[#FFF7E6] drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)]">
+          <h1 class="font-tarot tarot-display text-3xl sm:text-5xl lg:text-[46px] font-black leading-[1.12] tracking-wider text-[#FFF7E6] drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)]">
             KAROT HOMESTAY<br />
             <span class="text-[#F6D07C]">ĐÀ NẴNG</span>
           </h1>
@@ -388,7 +446,7 @@
         <span class="text-sm">✦</span>
         <span class="h-[1.5px] w-14 sm:w-24 bg-gradient-to-l from-transparent to-[#C48A34]"></span>
       </div>
-      <h2 class="mt-2 font-tarot text-xl sm:text-3xl font-black text-[#3B2618] tracking-wide">
+      <h2 class="mt-2 font-tarot tarot-display text-xl sm:text-3xl font-black text-[#3B2618] tracking-wider">
         ARCANA &amp; HỆ THỐNG PHÒNG NGHỈ — CHỌN HẠNG PHÒNG TAROT
       </h2>
       <p class="mt-2 text-karot-muted text-xs sm:text-sm font-medium">
@@ -427,7 +485,7 @@
     <div id="bang-gia-chi-tiet" class="mt-12">
       <div class="text-center max-w-2xl mx-auto mb-7">
         <span class="text-karot-terra font-extrabold text-xs uppercase tracking-[0.2em]">Minh bạch &amp; Rõ ràng</span>
-        <h3 class="mt-1 font-tarot text-xl sm:text-3xl font-black text-karot-navy">Bảng giá 3 hạng phòng</h3>
+        <h3 class="mt-1 font-tarot tarot-display text-xl sm:text-3xl font-black text-karot-navy">Bảng giá 3 hạng phòng</h3>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -435,7 +493,7 @@
         <div class="bg-karot-card text-karot-ink rounded-2xl border-2 border-karot-terra/60 shadow-lg overflow-hidden">
           <div class="bg-gradient-to-r from-karot-terra to-karot-amber text-white px-5 py-4 border-b border-karot-amber/60">
             <span class="text-[10px] uppercase tracking-wider text-yellow-100 font-bold">Hạng ☼ • 64 An Hải 15, Sơn Trà</span>
-            <h4 class="font-tarot text-xl font-black">THE SUN</h4>
+            <h4 class="font-tarot tracking-widest text-xl font-black">THE SUN</h4>
           </div>
           <div class="p-4 overflow-x-auto">
             <table class="w-full text-xs sm:text-sm text-left">
@@ -462,7 +520,7 @@
         <div class="bg-karot-card text-karot-ink rounded-2xl border-2 border-karot-purple/60 shadow-lg overflow-hidden">
           <div class="bg-gradient-to-r from-karot-purple to-[#4C2A6E] text-white px-5 py-4 border-b border-purple-300/40">
             <span class="text-[10px] uppercase tracking-wider text-purple-200 font-bold">Hạng ☾ • 64 An Hải 15, Sơn Trà</span>
-            <h4 class="font-tarot text-xl font-black">THE MOON</h4>
+            <h4 class="font-tarot tracking-widest text-xl font-black">THE MOON</h4>
           </div>
           <div class="p-4 overflow-x-auto">
             <table class="w-full text-xs sm:text-sm text-left">
@@ -489,7 +547,7 @@
         <div class="bg-karot-card text-karot-ink rounded-2xl border-2 border-karot-teal/60 shadow-lg overflow-hidden">
           <div class="bg-gradient-to-r from-karot-navy to-karot-teal text-white px-5 py-4 border-b border-teal-300/40">
             <span class="text-[10px] uppercase tracking-wider text-sky-200 font-bold">Hạng ✦ • 64 An Hải 15, Sơn Trà</span>
-            <h4 class="font-tarot text-xl font-black">THE STAR</h4>
+            <h4 class="font-tarot tracking-widest text-xl font-black">THE STAR</h4>
           </div>
           <div class="p-4 overflow-x-auto">
             <table class="w-full text-xs sm:text-sm text-left">
@@ -520,7 +578,7 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-8">
         <span class="text-karot-terra font-extrabold text-xs uppercase tracking-[0.2em]">Trải nghiệm trọn vẹn</span>
-        <h2 class="mt-1 font-tarot text-2xl sm:text-4xl font-black text-karot-navy">Tiện ích nổi bật</h2>
+        <h2 class="mt-1 font-tarot tarot-display text-2xl sm:text-4xl font-black text-karot-navy">Tiện ích nổi bật</h2>
       </div>
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
         <div class="bg-karot-card rounded-2xl p-4 border-2 border-karot-terra/40 text-center shadow-sm hover:-translate-y-1 transition">
@@ -557,7 +615,7 @@
       <div class="bg-gradient-to-r from-karot-terra to-karot-amber text-white px-6 py-4 flex items-center justify-between">
         <div>
           <span id="modalBranch" class="text-[11px] uppercase tracking-wider text-yellow-100 font-bold"></span>
-          <h3 id="modalRoomName" class="font-tarot text-xl font-black"></h3>
+          <h3 id="modalRoomName" class="font-tarot tracking-wider text-xl font-black"></h3>
           <p id="modalArcana" class="text-[11px] text-white/90 italic"></p>
         </div>
         <button id="closeModalBtn" type="button" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white font-bold" aria-label="Đóng">✕</button>
@@ -598,7 +656,7 @@
             <span id="detailTierBadge" class="border text-[10px] font-bold px-2.5 py-0.5 rounded-full"></span>
             <span id="detailBranch" class="text-[11px] uppercase tracking-wider text-karot-amberLight font-bold"></span>
           </div>
-          <h3 id="detailRoomTitle" class="font-tarot text-xl sm:text-2xl font-black mt-1"></h3>
+          <h3 id="detailRoomTitle" class="font-tarot tracking-wider text-xl sm:text-2xl font-black mt-1"></h3>
           <p id="detailArcana" class="text-xs text-sky-100 italic"></p>
         </div>
         <button id="closeDetailBtn" type="button" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-bold shrink-0" aria-label="Đóng gallery">✕</button>
@@ -666,7 +724,7 @@
         <p><strong class="text-karot-amberLight">Phụ thu:</strong> +80k/1h thêm giờ • +100k thêm người</p>
       </div>
       <div class="flex flex-col gap-2 text-sky-100">
-        <a href="https://www.facebook.com/search/top?q=Karot%20Homestay%20%C4%90%C3%A0%20N%E1%BA%B5ng" target="_blank" rel="noopener noreferrer" class="hover:text-karot-amberLight transition">→ Fanpage Facebook Karot Homestay</a>
+        <a href="https://www.facebook.com/share/1G6QC1iV1U/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="hover:text-karot-amberLight transition">→ Fanpage Facebook Karot Homestay</a>
         <a href="https://www.google.com/maps/search/?api=1&query=64+An+H%E1%BA%A3i+15%2C+S%C6%A1n+Tr%C3%A0%2C+%C4%90%C3%A0%20N%E1%BA%B5ng" target="_blank" rel="noopener noreferrer" class="hover:text-karot-amberLight transition">→ Google Maps 64 An Hải 15, Sơn Trà</a>
       </div>
     </div>
@@ -678,7 +736,7 @@
   <!-- FLOATING FACEBOOK & GOOGLE MAPS BUTTONS -->
   <div class="fixed right-3.5 bottom-5 z-40 flex flex-col gap-2.5">
     <a
-      href="https://www.facebook.com/search/top?q=Karot%20Homestay%20%C4%90%C3%A0%20N%E1%BA%B5ng"
+      href="https://www.facebook.com/share/1G6QC1iV1U/?mibextid=wwXIfr"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Facebook Karot Homestay"
