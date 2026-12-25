@@ -109,6 +109,19 @@
       letter-spacing: normal !important; font-variant-caps: normal !important;
       font-style: normal !important; text-shadow: none !important;
     }
+    /* Nền mới: trời đêm có sao ở đầu trang, nền kem chuyển màu nhẹ phía dưới */
+    body {
+      background: linear-gradient(180deg, #FDF8EF 0%, #F8ECDD 50%, #F1E7F0 100%);
+    }
+    .cosmic-hero-bg {
+      background:
+        radial-gradient(1.5px 1.5px at 20px 30px, #fff8, transparent),
+        radial-gradient(1px 1px at 90px 80px, #f6d07c99, transparent),
+        radial-gradient(1px 1px at 150px 140px, #fff6, transparent),
+        radial-gradient(ellipse at 50% 110%, #e8894a80, transparent 55%),
+        linear-gradient(180deg, #14142e 0%, #2b2153 55%, #5a3560 100%);
+      background-size: 180px 180px, 180px 180px, 180px 180px, auto, auto;
+    }
   </style>
 </head>
 <body class="font-sans antialiased selection:bg-karot-amber selection:text-karot-navyDark relative">
@@ -210,25 +223,6 @@
       <path d="M72,620 L72,224 A149,174 0 0,1 370,224 L370,620" stroke="#E5BE73" stroke-opacity="0.24" stroke-width="1.2" stroke-dasharray="5 5" />
       <path d="M1054,620 L1054,220 A165,190 0 0,1 1384,220 L1384,620" stroke="#7BC7D4" stroke-opacity="0.45" stroke-width="2" />
       <path d="M1070,620 L1070,224 A149,174 0 0,1 1368,224 L1368,620" stroke="#7BC7D4" stroke-opacity="0.24" stroke-width="1.2" stroke-dasharray="5 5" />
-
-      <!-- Glowing Golden Sun Emblem at Top Center -->
-      <g transform="translate(720, 74)">
-        <circle r="76" fill="#F4C45E" fill-opacity="0.14" />
-        <circle r="52" stroke="#F4C45E" stroke-opacity="0.65" stroke-width="1.5" stroke-dasharray="4 4" />
-        <circle r="34" fill="#2A203A" stroke="#F4C45E" stroke-width="2.2" />
-        <circle r="15" fill="#F4C45E" />
-        <path d="M-8 14 A14 14 0 0 0 14 8 A11 11 0 0 1 -8 14 Z" fill="#2A203A" />
-        <g stroke="#F4C45E" stroke-width="2" stroke-linecap="round">
-          <line x1="0" y1="-42" x2="0" y2="-66" />
-          <line x1="0" y1="42" x2="0" y2="62" />
-          <line x1="-42" y1="0" x2="-66" y2="0" />
-          <line x1="42" y1="0" x2="66" y2="0" />
-          <line x1="-30" y1="-30" x2="-52" y2="-52" />
-          <line x1="30" y1="-30" x2="52" y2="-52" />
-          <line x1="-30" y1="30" x2="-48" y2="48" />
-          <line x1="30" y1="30" x2="48" y2="48" />
-        </g>
-      </g>
 
       <!-- Constellations & stars -->
       <g stroke="#F4C45E" stroke-opacity="0.42" stroke-width="1.1">
