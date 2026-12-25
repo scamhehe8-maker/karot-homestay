@@ -84,6 +84,14 @@
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
     }
 
+    /* Vietnamese-safe display font for diacritics (Đ, À, Ẵ) */
+    .karot-vi-display {
+      font-family: "Cormorant Garamond", "Playfair Display", "Be Vietnam Pro", serif !important;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      font-style: normal !important;
+    }
+
     /* Hero floating Tarot cards */
     .hero-tarot-card {
       background: linear-gradient(165deg, #FBF2E1 0%, #F1E1C4 100%);
@@ -137,7 +145,7 @@
     }
     /* Khung ảnh chi tiết vừa màn hình, hiện trọn ảnh */
     #detailModal div:has(> #detailMainImg) { aspect-ratio: auto; height: min(48vh, 480px); flex-shrink: 0; }
-    #detailMainImg { object-fit: contain; background: #16243D; }
+    #detailMainImg { object-fit: contain; background: #0F1F3D; }
     /* Chỉ phần đầu trang: vàng cam kiểu tarot */
     .cosmic-hero-bg { background: radial-gradient(circle at 50% 0%, #FFE08A 0%, transparent 55%), linear-gradient(180deg, #FFCF5C 0%, #F79A3A 100%); }
     .cosmic-hero-bg > svg [stroke] { stroke: #8A4B12; }
@@ -148,7 +156,18 @@
     .cosmic-hero-bg .btn-gold-ornate { background: #FFF3CC; border-color: #8A4B12; color: #3A1F08 !important; }
     #detailArcana, #modalArcana { display: none; }
     /* Pha cam đỏ kiểu hoàng hôn */
-    .cosmic-hero-bg { background: radial-gradient(circle at 80% 8%, #FFC15E 0%, transparent 45%), radial-gradient(circle at 10% 90%, #8E1F3C 0%, transparent 55%), linear-gradient(160deg, #F58A1F 0%, #E2502A 45%, #B3262E 100%); }
+    .cosmic-hero-bg {
+      background-image:
+        linear-gradient(180deg, rgba(160, 62, 16, 0.24) 0%, rgba(212, 92, 28, 0.14) 52%, rgba(160, 62, 16, 0.28) 100%),
+        url('./assets/hero-bg.jpg'),
+        radial-gradient(circle at 50% 16%, rgba(255, 224, 152, 0.35) 0%, transparent 32%),
+        radial-gradient(circle at 50% 52%, rgba(255, 210, 130, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 50% 94%, rgba(255, 228, 158, 0.42) 0%, transparent 40%),
+        linear-gradient(180deg, #D86220 0%, #E77C34 45%, #F29C4D 100%);
+      background-size: cover, cover, auto, auto, auto, auto;
+      background-position: center, center, center, center, center, center;
+      background-repeat: no-repeat;
+    }
     .cosmic-hero-bg > svg [stroke] { stroke: #FFE3A8; }
     .cosmic-hero-bg h1, .cosmic-hero-bg h1 span, .cosmic-hero-bg p { color: #FFF8EA !important; text-shadow: 0 2px 8px rgba(80,15,10,.45) !important; }
     header { background: #0F1F3D !important; }
@@ -202,10 +221,10 @@
   <!-- ===================== STICKY HEADER (TWILIGHT COSMIC BAR) ===================== -->
   <header class="sticky top-0 z-40 bg-[#1B192E]/95 backdrop-blur-md border-b border-[#D9B372]/45 shadow-md">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 sm:h-[72px]">
-        <a href="#" class="flex items-center gap-2.5 group shrink-0">
+      <div class="flex items-center justify-between h-[72px] sm:h-[84px]">
+        <a href="#" class="flex items-center gap-3 group shrink-0">
           <!-- Circular KAROT HOMESTAY Tarot emblem -->
-          <span class="w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-[#FBF4E8] border-[3px] border-[#E0B158] flex items-center justify-center shadow-[0_0_0_1px_rgba(246,196,94,0.35),0_4px_12px_rgba(0,0,0,0.35)] shrink-0 overflow-hidden group-hover:rotate-6 transition-transform" aria-hidden="true">
+          <span class="w-14 h-14 sm:w-[68px] sm:h-[68px] rounded-full bg-[#FBF4E8] border-[3px] border-[#E0B158] flex items-center justify-center shadow-[0_0_0_1px_rgba(246,196,94,0.35),0_4px_12px_rgba(0,0,0,0.35)] shrink-0 overflow-hidden group-hover:rotate-6 transition-transform" aria-hidden="true">
             <svg class="w-full h-full" viewBox="0 0 120 120" fill="none">
               <defs>
                 <path id="karotBottomArc" d="M 17 65 A 43 43 0 0 0 103 65" />
@@ -238,14 +257,14 @@
               <circle cx="77" cy="25" r="1.2" fill="#C55D28" />
               <path d="M 27.5 54.5 C 29.5 50.5 34.5 50.5 35.5 53.5 C 33.5 53 32 54.5 32.5 55.5 Z" fill="#B6521C" />
               <path d="M 92.5 54.5 C 90.5 50.5 85.5 50.5 84.5 53.5 C 86.5 53 88 54.5 87.5 55.5 Z" fill="#B6521C" />
-              <text x="60" y="67.5" text-anchor="middle" font-family="'Cinzel Decorative', 'Cormorant Garamond', Georgia, serif" font-size="14.5" font-weight="900" letter-spacing="1.2" fill="#BD5321">KAROT</text>
+              <text x="60" y="68.5" text-anchor="middle" font-family="'Cinzel Decorative', 'Cormorant Garamond', Georgia, serif" font-size="16.5" font-weight="900" letter-spacing="1.2" fill="#BD5321">KAROT</text>
               <path d="M 31 73 H 89 A 30 24 0 0 1 60 95 A 30 24 0 0 1 31 73 Z" stroke="#364C74" stroke-width="1.4" fill="none" />
               <path d="M 34 75.5 H 86 A 26 20 0 0 1 60 92.5 A 26 20 0 0 1 34 75.5 Z" stroke="#364C74" stroke-width="1.6" stroke-dasharray="1.6 2.2" fill="none" />
               <path d="M 48 80.5 A 13.5 13.5 0 0 0 72 80.5 A 11.2 11.2 0 0 1 48 80.5 Z" fill="url(#karotMoonGrad)" />
               <path d="M 60 76.5 L 61.5 80.8 L 65.8 82.3 L 61.5 83.8 L 60 88.1 L 58.5 83.8 L 54.2 82.3 L 58.5 80.8 Z" fill="#293C5E" />
               <circle cx="44.5" cy="78" r="1.2" fill="#293C5E" />
               <circle cx="75.5" cy="78" r="1.2" fill="#293C5E" />
-              <text font-family="'Cinzel Decorative', 'Cormorant Garamond', Georgia, serif" font-size="8.6" font-weight="900" letter-spacing="2.4" fill="#24385B">
+              <text font-family="'Cinzel Decorative', 'Cormorant Garamond', Georgia, serif" font-size="9.5" font-weight="900" letter-spacing="2.4" fill="#24385B">
                 <textPath href="#karotBottomArc" startOffset="50%" text-anchor="middle">HOMESTAY</textPath>
               </text>
               <circle cx="22.5" cy="76" r="1.4" fill="#24385B" />
@@ -253,8 +272,8 @@
             </svg>
           </span>
           <span class="flex items-baseline gap-1.5 sm:gap-2">
-            <span class="karot-brand-font text-lg sm:text-2xl text-[#F3D28A] group-hover:text-white transition">KAROT</span>
-            <span class="karot-brand-font text-xs sm:text-base text-[#FBF4E8]/90">homestay</span>
+            <span class="karot-brand-font text-xl sm:text-3xl font-black text-[#F3D28A] group-hover:text-white transition">KAROT</span>
+            <span class="karot-brand-font text-base sm:text-xl text-[#FBF4E8]/90">homestay</span>
           </span>
         </a>
 
@@ -282,18 +301,39 @@
       aria-hidden="true"
       viewBox="0 0 1440 620"
       preserveAspectRatio="xMidYMid slice"
-      class="pointer-events-none absolute inset-0 w-full h-full"
+      class="pointer-events-none absolute inset-0 w-full h-full opacity-55"
       fill="none"
     >
-      <path d="M56,620 L56,220 A165,190 0 0,1 386,220 L386,620" stroke="#E5BE73" stroke-opacity="0.48" stroke-width="2" />
-      <path d="M72,620 L72,224 A149,174 0 0,1 370,224 L370,620" stroke="#E5BE73" stroke-opacity="0.24" stroke-width="1.2" stroke-dasharray="5 5" />
-      <path d="M1054,620 L1054,220 A165,190 0 0,1 1384,220 L1384,620" stroke="#7BC7D4" stroke-opacity="0.45" stroke-width="2" />
-      <path d="M1070,620 L1070,224 A149,174 0 0,1 1368,224 L1368,620" stroke="#7BC7D4" stroke-opacity="0.24" stroke-width="1.2" stroke-dasharray="5 5" />
-      <g stroke="#F4C45E" stroke-opacity="0.42" stroke-width="1.1">
+      <!-- Outer tarot frame -->
+      <rect x="28" y="20" width="1384" height="580" rx="48" stroke="#FFE3A8" stroke-opacity="0.45" stroke-width="2" />
+      <rect x="40" y="32" width="1360" height="556" rx="40" stroke="#FFE3A8" stroke-opacity="0.28" stroke-width="1.2" />
+
+      <!-- Center vertical axis & dashed orbits (fallback matching hero-bg.jpg) -->
+      <line x1="720" y1="20" x2="720" y2="600" stroke="#FFE3A8" stroke-opacity="0.3" stroke-width="1.2" stroke-dasharray="4 8" />
+      <circle cx="720" cy="310" r="195" stroke="#FFE3A8" stroke-opacity="0.32" stroke-width="1.2" stroke-dasharray="3 6" />
+      <circle cx="720" cy="310" r="128" stroke="#FFE3A8" stroke-opacity="0.42" stroke-width="1.2" />
+
+      <!-- Crescent moon & star top center -->
+      <path d="M720,62 A34,34 0 1,0 746,118 A26,26 0 1,1 720,62 Z" fill="#FFE6B0" fill-opacity="0.45" />
+      <path d="M724,78 L727,89 L738,92 L727,95 L724,106 L721,95 L710,92 L721,89 Z" fill="#FFF3CC" fill-opacity="0.7" />
+
+      <!-- Moon phases arc -->
+      <circle cx="720" cy="182" r="12" fill="#FFE6B0" fill-opacity="0.42" />
+      <path d="M666,184 A10,10 0 1,1 666,204 A7,10 0 1,0 666,184 Z" fill="#FFE6B0" fill-opacity="0.45" />
+      <path d="M774,184 A10,10 0 1,0 774,204 A7,10 0 1,1 774,184 Z" fill="#FFE6B0" fill-opacity="0.45" />
+
+      <!-- Rising sun & horizon clouds at bottom -->
+      <circle cx="720" cy="560" r="56" fill="#FFE6B0" fill-opacity="0.3" stroke="#FFE6B0" stroke-opacity="0.55" stroke-width="1.5" />
+      <path d="M580,580 Q630,530 690,565 Q740,515 790,560 Q840,535 880,580" stroke="#FFE3A8" stroke-opacity="0.45" stroke-width="1.4" />
+
+      <!-- Subtle celestial arches -->
+      <path d="M56,620 L56,220 A165,190 0 0,1 386,220 L386,620" stroke="#FFE3A8" stroke-opacity="0.28" stroke-width="1.6" />
+      <path d="M1054,620 L1054,220 A165,190 0 0,1 1384,220 L1384,620" stroke="#FFE3A8" stroke-opacity="0.28" stroke-width="1.6" />
+      <g stroke="#FFE3A8" stroke-opacity="0.35" stroke-width="1.1">
         <polyline points="145,140 215,96 275,132 330,88" />
         <polyline points="1130,105 1190,145 1265,92 1320,138" />
       </g>
-      <g fill="#F6D07C">
+      <g fill="#FFF3CC" fill-opacity="0.75">
         <circle cx="145" cy="140" r="2.5" />
         <circle cx="215" cy="96" r="3" />
         <circle cx="275" cy="132" r="2" />
@@ -303,9 +343,7 @@
         <circle cx="1265" cy="92" r="2.2" />
         <circle cx="1320" cy="138" r="2.5" />
       </g>
-      <path d="M1285,175 A18,18 0 1,0 1308,198 A14,14 0 1,1 1285,175 Z" fill="#F4C45E" fill-opacity="0.78" />
-      <path d="M180,310 A12,12 0 1,1 165,326 A9,9 0 1,0 180,310 Z" fill="#F4C45E" fill-opacity="0.55" />
-      <ellipse cx="720" cy="605" rx="740" ry="62" fill="#E89E28" fill-opacity="0.16" />
+      <ellipse cx="720" cy="605" rx="740" ry="62" fill="#FFE3A8" fill-opacity="0.14" />
     </svg>
 
     <!-- Main Hero Container -->
@@ -313,9 +351,9 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
         <!-- Left Hero Column -->
         <div class="lg:col-span-6 text-left text-[#FFF8EB]">
-          <h1 class="karot-brand-font text-3xl sm:text-5xl lg:text-[46px] leading-[1.12] text-[#FFF7E6] drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)]">
+          <h1 class="karot-brand-font text-4xl sm:text-6xl lg:text-[56px] font-black leading-[1.08] text-[#FFF7E6] drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)]">
             KAROT HOMESTAY<br />
-            <span class="text-[#F6D07C]">ĐÀ NẴNG</span>
+            <span class="karot-vi-display inline-block origin-left scale-x-105 text-4xl sm:text-6xl lg:text-[54px] tracking-[0.22em] sm:tracking-[0.26em] text-[#F6D07C]">ĐÀ NẴNG</span>
           </h1>
 
           <p class="mt-4 font-serif text-lg sm:text-2xl font-bold text-[#F9E7BE] leading-snug">
@@ -483,16 +521,16 @@
 
     <!-- Bảng giá -->
     <div id="bang-gia-chi-tiet" class="mt-10">
-      <div class="max-w-2xl mx-auto bg-karot-card border-2 border-karot-border rounded-2xl p-4">
-        <h3 class="text-2xl font-bold text-karot-navy">Bảng giá</h3>
+      <div class="max-w-2xl mx-auto bg-karot-card border-2 border-[#0F1F3D] rounded-2xl p-4 shadow-md">
+        <h3 class="text-2xl font-bold text-[#0F1F3D]">Bảng giá</h3>
         <p class="text-sm text-karot-muted mb-3">Áp dụng cho The Sun, The Moon và The Star.</p>
         <table class="w-full text-xs sm:text-sm">
-          <thead><tr class="text-karot-muted"><th class="py-2 text-left">Khung giờ</th><th class="text-right">T2–T5</th><th class="text-right">T6–CN</th><th class="text-right">Lễ/Tết</th></tr></thead>
+          <thead><tr class="text-[#0F1F3D]/80 border-b border-[#0F1F3D]/25"><th class="py-2 text-left">Khung giờ</th><th class="text-right">T2–T5</th><th class="text-right">T6–CN</th><th class="text-right">Lễ/Tết</th></tr></thead>
           <tbody>
-            <tr class="border-t border-karot-border"><th class="py-3 text-left font-semibold">Combo 4H</th><td class="text-right">280k</td><td class="text-right">350k</td><td class="text-right">450k</td></tr>
-            <tr class="border-t border-karot-border"><th class="py-3 text-left font-semibold">Combo 9H</th><td class="text-right">420k</td><td class="text-right">480k</td><td class="text-right">620k</td></tr>
-            <tr class="border-t border-karot-border"><th class="py-3 text-left font-semibold">Qua đêm (20h–9h)</th><td class="text-right">420k</td><td class="text-right">480k</td><td class="text-right">620k</td></tr>
-            <tr class="border-t border-karot-border"><th class="py-3 text-left font-semibold">Ngày đêm (14h–12h)</th><td class="text-right">490k</td><td class="text-right">580k</td><td class="text-right">750k</td></tr>
+            <tr class="border-t border-[#0F1F3D]/25"><th class="py-3 text-left font-semibold">Combo 4H</th><td class="text-right">280k</td><td class="text-right">350k</td><td class="text-right">450k</td></tr>
+            <tr class="border-t border-[#0F1F3D]/25"><th class="py-3 text-left font-semibold">Combo 9H</th><td class="text-right">420k</td><td class="text-right">480k</td><td class="text-right">620k</td></tr>
+            <tr class="border-t border-[#0F1F3D]/25"><th class="py-3 text-left font-semibold">Qua đêm (20h–9h)</th><td class="text-right">420k</td><td class="text-right">480k</td><td class="text-right">620k</td></tr>
+            <tr class="border-t border-[#0F1F3D]/25"><th class="py-3 text-left font-semibold">Ngày đêm (14h–12h)</th><td class="text-right">490k</td><td class="text-right">580k</td><td class="text-right">750k</td></tr>
           </tbody>
         </table>
       </div>
@@ -559,8 +597,8 @@
 
   <!-- ===================== PRICE MODAL ===================== -->
   <div id="priceModal" role="dialog" aria-modal="true" aria-labelledby="modalRoomName" class="hidden fixed inset-0 z-50 bg-karot-navyDark/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-karot-cream border-2 border-karot-amber rounded-3xl max-w-md w-full overflow-hidden shadow-2xl">
-      <div class="bg-gradient-to-r from-karot-terra to-karot-amber text-white px-6 py-4 flex items-center justify-between">
+    <div class="bg-karot-cream border-2 border-[#0F1F3D] rounded-3xl max-w-md w-full overflow-hidden shadow-2xl">
+      <div class="bg-gradient-to-r from-[#0F1F3D] to-[#1D3566] text-white px-6 py-4 flex items-center justify-between">
         <div>
           <span id="modalBranch" class="text-[11px] uppercase tracking-wider text-yellow-100 font-bold"></span>
           <h3 id="modalRoomName" class="font-tarot tracking-wider text-xl font-black"></h3>
@@ -571,7 +609,7 @@
       <div class="p-5 sm:p-6">
         <table class="w-full text-xs sm:text-sm text-left">
           <thead>
-            <tr class="border-b-2 border-karot-border text-karot-muted">
+            <tr class="border-b-2 border-[#0F1F3D]/25 text-[#0F1F3D]/80">
               <th class="py-2 font-bold">Khung giờ</th>
               <th class="py-2 text-center font-bold">T2–T5</th>
               <th class="py-2 text-center font-bold">T6–CN</th>
@@ -596,9 +634,9 @@
 
   <!-- ===================== ROOM DETAIL GALLERY MODAL ===================== -->
   <div id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailRoomTitle" class="hidden fixed inset-0 z-50 bg-karot-navyDark/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
-    <div class="bg-karot-cream border-2 border-karot-amber rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
+    <div class="bg-karot-cream border-2 border-[#0F1F3D] rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
       <!-- Header -->
-      <div class="bg-gradient-to-r from-karot-navy to-karot-teal text-white px-5 sm:px-7 py-4 flex items-center justify-between shrink-0">
+      <div class="bg-gradient-to-r from-[#0F1F3D] to-[#1D3566] text-white px-5 sm:px-7 py-4 flex items-center justify-between shrink-0">
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <span id="detailTierBadge" class="border text-[10px] font-bold px-2.5 py-0.5 rounded-full"></span>
@@ -612,7 +650,7 @@
 
       <!-- Body -->
       <div class="p-4 sm:p-6 overflow-y-auto space-y-4">
-        <div class="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-karot-parchment border-2 border-karot-border">
+        <div class="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-[#0F1F3D] border-2 border-[#0F1F3D]">
           <img id="detailMainImg" src="" alt="" class="w-full h-full object-cover" />
           <button id="prevPhotoBtn" type="button" aria-label="Ảnh trước" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-karot-terra hover:text-white text-karot-navy border-2 border-karot-amber flex items-center justify-center font-bold shadow-md transition">
             ‹
@@ -621,7 +659,7 @@
             ›
           </button>
           <div class="absolute bottom-3 right-3 flex items-center justify-end pointer-events-none">
-            <span id="detailCounter" class="bg-karot-navy/90 text-karot-amberLight text-xs font-bold px-3 py-1.5 rounded-full border border-karot-amber/60 shrink-0"></span>
+            <span id="detailCounter" class="bg-[#0F1F3D]/90 text-karot-amberLight text-xs font-bold px-3 py-1.5 rounded-full border border-karot-amber/60 shrink-0"></span>
           </div>
         </div>
 
@@ -714,7 +752,7 @@
       }
 
       // Tự thu nhỏ ảnh khi web đã lên mạng; mở file trong máy thì dùng ảnh gốc
-      const PHIEN_BAN_ANH = 3;
+      const PHIEN_BAN_ANH = 2;
 
       function optimizeImg(path) {
         if (!location.protocol.startsWith('http')) return path;
@@ -764,8 +802,8 @@
         },
         moon: {
           label: 'PHÒNG THE MOON', glyph: '☾',
-          badgeClass: 'bg-[#2B86D9] text-white border-[#9CCBF5]',
-          cardBorder: 'border-[#5A9BDD]/60 hover:border-karot-purple',
+          badgeClass: 'bg-[#0F1F3D] text-white border-[#D9B372]',
+          cardBorder: 'border-[#0F1F3D]/60 hover:border-[#0F1F3D]',
           priceColor: 'text-[#3B2618]'
         },
         star: {
@@ -878,17 +916,17 @@
           const fallbackSrc = firstSlide.fallback || makeTarotFallback(room.name, t.label, room.tier);
           const cardImg = firstSlide.src || fallbackSrc;
           const detailBtn = room.tier === 'moon'
-            ? 'bg-gradient-to-r from-[#2B86D9] to-[#1A5FA8] hover:brightness-110 text-white border border-[#7BB8E8]'
+            ? 'bg-gradient-to-r from-[#1D3566] to-[#0F1F3D] hover:brightness-110 text-white border border-[#0F1F3D]'
             : room.tier === 'star'
               ? 'bg-gradient-to-r from-[#4AB8C9] to-[#2A8A9A] hover:brightness-110 text-white border border-[#8AD4DE]'
               : 'bg-gradient-to-r from-[#F5A623] to-[#E8702A] hover:brightness-110 text-white border border-[#F0C78A]';
           const priceBtn = room.tier === 'moon'
-            ? 'bg-[#EEF6FF] hover:bg-[#DCEEFF] text-[#1A5FA8] border-2 border-[#5A9BDD]'
+            ? 'bg-[#EEF2F8] hover:bg-[#DCE4F0] text-[#0F1F3D] border-2 border-[#0F1F3D]'
             : room.tier === 'star'
               ? 'bg-[#E8F7F9] hover:bg-[#D4F0F4] text-[#1E6B7B] border-2 border-[#4AB8C9]'
               : 'bg-[#FFF8EE] hover:bg-[#FFF0D6] text-[#C45A1A] border-2 border-[#E8A04A]';
           const priceBadge = room.tier === 'moon'
-            ? 'text-[#1A5FA8] bg-[#EEF6FF] border border-[#7BB8E8]'
+            ? 'text-[#0F1F3D] bg-[#EEF2F8] border border-[#0F1F3D]/40'
             : room.tier === 'star'
               ? 'text-[#1E6B7B] bg-[#E8F7F9] border border-[#8AD4DE]'
               : 'text-[#C45A1A] bg-[#FFF3E0] border border-[#F0C78A]';
