@@ -472,7 +472,7 @@
         const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720"><rect width="960" height="720" fill="#F4E6D0"/><text x="480" y="372" text-anchor="middle" font-family="sans-serif" font-size="40" fill="#665548">Đang cập nhật ảnh</text></svg>';
         return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
       }
-      const PHIEN_BAN_ANH = 2;
+      const PHIEN_BAN_ANH = 3;
       function optimizeImg(path) {
         if (!location.protocol.startsWith('http')) return path;
         const full = new URL(path, location.href).href + '?v=' + PHIEN_BAN_ANH;
