@@ -170,7 +170,11 @@
     }
     .cosmic-hero-bg > svg [stroke] { stroke: #FFE3A8; }
     .cosmic-hero-bg h1, .cosmic-hero-bg h1 span, .cosmic-hero-bg p { color: #FFF8EA !important; text-shadow: 0 2px 8px rgba(80,15,10,.45) !important; }
-    header { background: #0F1F3D !important; }
+    header {
+      background: #0F1F3D !important;
+      border: 4px solid #D9B372 !important;
+      box-shadow: inset 0 0 0 1px rgba(246, 196, 94, 0.35), 0 6px 18px rgba(15, 31, 61, 0.32);
+    }
     /* Trăng, trời, sao trôi phía sau */
     .sky { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; color: #C8862A; opacity: .28; }
     .sky-hero { position: absolute; color: #FFE9B0; opacity: .5; }
@@ -253,9 +257,9 @@
 <body class="font-sans antialiased selection:bg-karot-amber selection:text-karot-navyDark relative">
 
   <!-- ===================== STICKY HEADER (TWILIGHT COSMIC BAR) ===================== -->
-  <header class="sticky top-0 z-40 bg-[#1B192E]/95 backdrop-blur-md border-b border-[#D9B372]/45 shadow-md">
+  <header class="sticky top-0 z-40 bg-[#0F1F3D] backdrop-blur-md border-[4px] border-[#D9B372] shadow-md">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="relative flex items-center justify-between h-[84px] sm:h-[98px]">
+      <div class="relative flex items-center justify-between h-[88px] sm:h-[102px]">
         <!-- Navigation on desktop (left side) -->
         <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-[#F4E6D0] shrink-0">
           <a href="#danh-sach-phong" class="hover:text-[#F3D28A] transition">Phòng &amp; Bảng giá</a>
