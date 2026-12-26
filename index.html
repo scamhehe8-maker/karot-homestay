@@ -221,9 +221,17 @@
   <!-- ===================== STICKY HEADER (TWILIGHT COSMIC BAR) ===================== -->
   <header class="sticky top-0 z-40 bg-[#1B192E]/95 backdrop-blur-md border-b border-[#D9B372]/45 shadow-md">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-[72px] sm:h-[84px]">
-        <a href="#" class="flex items-center gap-3 group shrink-0">
-          <!-- Circular KAROT HOMESTAY Tarot emblem -->
+      <div class="relative flex items-center justify-between h-[72px] sm:h-[84px]">
+        <!-- Navigation on desktop (left side) -->
+        <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-[#F4E6D0] shrink-0">
+          <a href="#danh-sach-phong" class="hover:text-[#F3D28A] transition">Phòng &amp; Bảng giá</a>
+          <a href="#khung-gio-combo" class="hover:text-[#F3D28A] transition">Khung giờ combo</a>
+          <a href="#tien-ich" class="hover:text-[#F3D28A] transition">Tiện ích</a>
+          <a href="#lien-he" class="hover:text-[#F3D28A] transition">Liên hệ</a>
+        </nav>
+
+        <!-- Centered circular KAROT HOMESTAY Tarot logo -->
+        <a href="#" class="absolute left-1/2 -translate-x-1/2 flex items-center justify-center group shrink-0" aria-label="KAROT Homestay Đà Nẵng">
           <span class="w-14 h-14 sm:w-[68px] sm:h-[68px] rounded-full bg-[#FBF4E8] border-[3px] border-[#E0B158] flex items-center justify-center shadow-[0_0_0_1px_rgba(246,196,94,0.35),0_4px_12px_rgba(0,0,0,0.35)] shrink-0 overflow-hidden group-hover:rotate-6 transition-transform" aria-hidden="true">
             <svg class="w-full h-full" viewBox="0 0 120 120" fill="none">
               <defs>
@@ -271,22 +279,12 @@
               <circle cx="97.5" cy="76" r="1.4" fill="#24385B" />
             </svg>
           </span>
-          <span class="flex items-baseline gap-1.5 sm:gap-2">
-            <span class="karot-brand-font text-xl sm:text-3xl font-black text-[#F3D28A] group-hover:text-white transition">KAROT</span>
-            <span class="karot-brand-font text-base sm:text-xl text-[#FBF4E8]/90">homestay</span>
-          </span>
         </a>
 
-        <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-[#F4E6D0]">
-          <a href="#danh-sach-phong" class="hover:text-[#F3D28A] transition">Phòng &amp; Bảng giá</a>
-          <a href="#khung-gio-combo" class="hover:text-[#F3D28A] transition">Khung giờ combo</a>
-          <a href="#tien-ich" class="hover:text-[#F3D28A] transition">Tiện ích</a>
-          <a href="#lien-he" class="hover:text-[#F3D28A] transition">Liên hệ</a>
-        </nav>
-
-        <div class="flex items-center gap-2 sm:gap-3">
-          <a href="#danh-sach-phong" class="btn-gold-ornate hover:brightness-110 text-[#1F150B] text-[11px] sm:text-xs font-extrabold px-4 sm:px-5 py-2 sm:py-2.5 rounded-full transition active:scale-95 whitespace-nowrap shrink-0">
-            Xem phòng ngay
+        <!-- Right CTA button -->
+        <div class="flex items-center gap-2 sm:gap-3 ml-auto shrink-0">
+          <a href="#danh-sach-phong" class="btn-gold-ornate hover:brightness-110 text-[#1F150B] text-[11px] sm:text-xs font-extrabold px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full transition active:scale-95 whitespace-nowrap shrink-0">
+            Xem phòng
           </a>
         </div>
       </div>
@@ -361,7 +359,7 @@
           </p>
 
           <p class="mt-3 text-xs sm:text-sm text-[#EFE3CE]/90 max-w-xl leading-relaxed font-medium">
-           Lấy cảm hứng từ thế giới Tarot, Karot mang những lá bài vào thiết kế không gian, với mỗi căn phòng là một chủ đề riêng, kết hợp cùng tiện nghi hiện đại và sự thoải mái trong từng trải nghiệm lưu trú.
+            Lấy cảm hứng từ thế giới Tarot, Karot mang những lá bài vào thiết kế không gian, với mỗi căn phòng là một chủ đề riêng, kết hợp cùng tiện nghi hiện đại và sự thoải mái trong từng trải nghiệm lưu trú.
           </p>
 
           <!-- Pill Badge with Hotline & Address -->
@@ -700,7 +698,7 @@
       <h2 class="text-3xl font-bold text-karot-navy">Vị trí</h2>
       <p class="mt-4 font-bold">📍 64 An Hải 15 – Sơn Trà – Đà Nẵng</p>
       <ul class="mt-4 space-y-4 text-sm">
-        <li class="relative pl-7"><span class="absolute left-0 top-1 w-4 h-4 rounded-full border-2 border-karot-terra bg-white"></span><strong>Biển Phạm Văn Đồng nối dài Mỹ Khê: 4 phút đi xe</strong></li>
+        <li class="relative pl-7"><span class="absolute left-0 top-1 w-4 h-4 rounded-full border-2 border-karot-terra bg-white"></span>Biển Phạm Văn Đồng nối dài Mỹ Khê: 4 phút đi xe</li>
         <li class="relative pl-7"><span class="absolute left-0 top-1 w-4 h-4 rounded-full border-2 border-karot-terra bg-white"></span>Sông Hàn - Cầu Rồng: 4-10 phút đi xe</li>
         <li class="relative pl-7"><span class="absolute left-0 top-1 w-4 h-4 rounded-full border-2 border-karot-terra bg-white"></span>Sân bay Đà Nẵng: 15 phút đi xe</li>
       </ul>
@@ -716,12 +714,11 @@
           <span class="karot-brand-font text-2xl text-karot-amberLight">KAROT</span>
           <span class="karot-brand-font text-base text-white">homestay</span>
         </div>
-        <p class="mt-2 text-sky-100/85">Chủ đề tarot Mặt Trời, Mặt Trăng và Ngôi Sao. Tự check-in 24/7 tại Sơn Trà, Đà Nẵng.</p>
+        <p class="mt-2 text-sky-100/85">Tự check-in 24/7 - Tự do - Thoải mái.<br />Karot rất mong được gặp các bạn và có cơ hội đồng hành cùng bạn trong những ngày lưu trú tại Đà Nẵng. ♡</p>
       </div>
       <div class="space-y-1.5 text-sky-100">
         <p><strong class="text-karot-amberLight">Địa chỉ:</strong> 64 An Hải 15, Sơn Trà – Đà Nẵng</p>
         <p><strong class="text-karot-amberLight">Hotline:</strong> 0935.899.982</p>
-        <p><strong class="text-karot-amberLight">Phụ thu:</strong> +80k/1h thêm giờ • +100k thêm người</p>
       </div>
       <div class="flex flex-col gap-2 text-sky-100">
         <a href="https://www.facebook.com/share/1G6QC1iV1U/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="hover:text-karot-amberLight transition">→ Fanpage Facebook Karot Homestay</a>
@@ -734,12 +731,12 @@
   </footer>
 
   <!-- THANH LIÊN HỆ CỐ ĐỊNH -->
-  <div style="height:56px" class="bg-karot-navy"></div>
-  <nav aria-label="Liên hệ nhanh" class="fixed inset-x-0 bottom-0 z-40 pointer-events-none px-3 pt-1.5" style="padding-bottom:14px">
-    <div class="max-w-xs mx-auto pointer-events-auto grid grid-cols-3 gap-2 text-center font-bold text-xs">
-      <a href="https://zalo.me/0935899982" target="_blank" rel="noopener" class="py-1 rounded-full shadow-lg bg-karot-terra text-white border-2 border-karot-terra">Zalo</a>
-      <a href="https://www.facebook.com/share/1G6QC1iV1U/?mibextid=wwXIfr" target="_blank" rel="noopener" class="py-1 rounded-full shadow-lg bg-[#FFFDF8] border-2 border-karot-navy text-karot-navy">Messenger</a>
-      <a href="tel:0935899982" class="py-1 rounded-full shadow-lg bg-[#FFFDF8] border-2 border-karot-navy text-karot-navy">Gọi</a>
+  <div style="height:68px" class="bg-karot-navy"></div>
+  <nav aria-label="Liên hệ nhanh" class="fixed inset-x-0 bottom-0 z-40 pointer-events-none px-3 pt-2" style="padding-bottom:16px">
+    <div class="max-w-sm mx-auto pointer-events-auto grid grid-cols-3 gap-2.5 text-center font-bold text-sm">
+      <a href="https://zalo.me/0935899982" target="_blank" rel="noopener" class="py-2.5 rounded-full shadow-lg bg-karot-terra text-white border-2 border-karot-terra flex items-center justify-center">Zalo</a>
+      <a href="https://www.facebook.com/share/1G6QC1iV1U/?mibextid=wwXIfr" target="_blank" rel="noopener" class="py-2.5 rounded-full shadow-lg bg-[#FFFDF8] border-2 border-karot-navy text-karot-navy flex items-center justify-center">Messenger</a>
+      <a href="tel:0935899982" class="py-2.5 rounded-full shadow-lg bg-[#FFFDF8] border-2 border-karot-navy text-karot-navy flex items-center justify-center">Gọi</a>
     </div>
   </nav>
 
