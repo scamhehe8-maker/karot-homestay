@@ -255,7 +255,7 @@
   <!-- ===================== STICKY HEADER (TWILIGHT COSMIC BAR) ===================== -->
   <header class="sticky top-0 z-40 bg-[#1B192E]/95 backdrop-blur-md border-b border-[#D9B372]/45 shadow-md">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="relative flex items-center justify-between h-[72px] sm:h-[84px]">
+      <div class="relative flex items-center justify-between h-[84px] sm:h-[98px]">
         <!-- Navigation on desktop (left side) -->
         <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-[#F4E6D0] shrink-0">
           <a href="#danh-sach-phong" class="hover:text-[#F3D28A] transition">Phòng &amp; Bảng giá</a>
@@ -266,7 +266,7 @@
 
         <!-- Centered circular KAROT HOMESTAY Tarot logo -->
         <a href="#" class="absolute left-1/2 -translate-x-1/2 flex items-center justify-center group shrink-0" aria-label="KAROT Homestay Đà Nẵng">
-          <span class="w-16 h-16 sm:w-[76px] sm:h-[76px] rounded-full bg-[#FBF4E8] flex items-center justify-center shrink-0 overflow-hidden group-hover:rotate-6 transition-transform" aria-hidden="true">
+          <span class="w-[78px] h-[78px] sm:w-[92px] sm:h-[92px] rounded-full bg-[#FBF4E8] ring-2 ring-[#D9B372]/70 flex items-center justify-center shrink-0 overflow-hidden group-hover:rotate-6 transition-transform" aria-hidden="true">
             <img src="./assets/logo.jpg" alt="Logo KAROT Homestay" class="w-full h-full object-cover" />
           </span>
         </a>
@@ -994,7 +994,7 @@
               </div>
               <div class="p-4 sm:p-5 flex-1 flex flex-col">
                 <div class="flex items-baseline justify-between gap-2">
-                  <h3 class="font-serif text-xl font-bold text-[#3B2618] truncate">${room.name}</h3>
+                  <h3 class="font-serif text-2xl sm:text-[26px] font-extrabold tracking-tight leading-tight text-[#3B2618] truncate">${room.name}</h3>
                 </div>
                 <div class="mt-2.5 flex flex-wrap gap-1.5">
                   ${room.tags.map(tag => `<span class="bg-[#FFF8EE] text-[#5A4030] border border-[#E8D4B0] text-[11px] font-medium px-2.5 py-0.5 rounded-full">${tag}</span>`).join('')}
