@@ -172,8 +172,9 @@
     .cosmic-hero-bg h1, .cosmic-hero-bg h1 span, .cosmic-hero-bg p { color: #FFF8EA !important; text-shadow: 0 2px 8px rgba(80,15,10,.45) !important; }
     header {
       background: #0F1F3D !important;
-      border: 4px solid #D9B372 !important;
-      box-shadow: inset 0 0 0 1px rgba(246, 196, 94, 0.35), 0 6px 18px rgba(15, 31, 61, 0.32);
+      border: 4px solid #F5E6CC !important;
+      border-bottom: none !important;
+      box-shadow: inset 0 0 0 1px rgba(245, 230, 204, 0.35), 0 6px 18px rgba(15, 31, 61, 0.32);
     }
     /* Trăng, trời, sao trôi phía sau */
     .sky { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; color: #C8862A; opacity: .28; }
@@ -257,9 +258,9 @@
 <body class="font-sans antialiased selection:bg-karot-amber selection:text-karot-navyDark relative">
 
   <!-- ===================== STICKY HEADER (TWILIGHT COSMIC BAR) ===================== -->
-  <header class="sticky top-0 z-40 bg-[#0F1F3D] backdrop-blur-md border-[4px] border-[#D9B372] shadow-md">
+  <header class="sticky top-0 z-40 bg-[#0F1F3D] backdrop-blur-md border-t-[4px] border-x-[4px] border-b-0 border-[#F5E6CC] shadow-md">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="relative flex items-center justify-between h-[88px] sm:h-[102px]">
+      <div class="relative flex items-center justify-between h-[76px] sm:h-[88px]">
         <!-- Navigation on desktop (left side) -->
         <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-[#F4E6D0] shrink-0">
           <a href="#danh-sach-phong" class="hover:text-[#F3D28A] transition">Phòng &amp; Bảng giá</a>
@@ -270,7 +271,7 @@
 
         <!-- Centered circular KAROT HOMESTAY Tarot logo -->
         <a href="#" class="absolute left-1/2 -translate-x-1/2 flex items-center justify-center group shrink-0" aria-label="KAROT Homestay Đà Nẵng">
-          <span class="w-[78px] h-[78px] sm:w-[92px] sm:h-[92px] rounded-full bg-[#FBF4E8] ring-2 ring-[#D9B372]/70 flex items-center justify-center shrink-0 overflow-hidden group-hover:rotate-6 transition-transform" aria-hidden="true">
+          <span class="w-[68px] h-[68px] sm:w-[80px] sm:h-[80px] rounded-full bg-[#FBF4E8] ring-2 ring-[#D9B372]/70 flex items-center justify-center shrink-0 overflow-hidden group-hover:rotate-6 transition-transform" aria-hidden="true">
             <img src="./assets/logo.jpg" alt="Logo KAROT Homestay" class="w-full h-full object-cover" />
           </span>
         </a>
