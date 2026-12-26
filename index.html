@@ -818,11 +818,9 @@
       // Tự thu nhỏ ảnh khi web đã lên mạng; mở file trong máy thì dùng ảnh gốc
       const PHIEN_BAN_ANH = 4;
 
-      function optimizeImg(path) {
-        if (!location.protocol.startsWith('http')) return path;
-        const full = new URL(path, location.href).href + '?v=' + PHIEN_BAN_ANH;
-        return `https://wsrv.nl/?url=${encodeURIComponent(full)}&w=1200&q=75&output=webp`;
-      }
+function optimizeImg(path) {
+  return path + '?v=' + PHIEN_BAN_ANH;
+}
 
       const SO_ANH = {
         'the-moon-101': 5,
